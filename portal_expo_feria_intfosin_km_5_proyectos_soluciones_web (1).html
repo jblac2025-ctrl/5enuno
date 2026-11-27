@@ -1,0 +1,2666 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Expo Feria Tecnológica | INTFOSIN - "Khana Marka" — Oruro, Bolivia</title>
+
+    <!-- Google Fonts: Tipografías exclusivas para cada uno de los 5 sistemas -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@700;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&family=Montserrat:wght@500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=Playfair+Display:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================================================
+           1. ESTILOS BASE GARANTIZADOS VISIBLES DESDE EL PRIMER MILISEGUNDO
+           ========================================================================= */
+        :root {
+            --km-crimson: #991b1b;
+            --km-crimson-dark: #7f1d1d;
+            --km-gold: #f59e0b;
+            --km-gold-bright: #fbbf24;
+            --km-emerald: #059669;
+            --km-blue: #1e3a8a;
+            --bg-dark: #0f172a;
+            --bg-panel: #1e293b;
+            --text-light: #f8fafc;
+            --text-muted: #cbd5e1;
+
+            --font-inst: 'Cinzel', Georgia, serif;
+            --font-display: 'Montserrat', system-ui, -apple-system, sans-serif;
+            --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            font-family: var(--font-body);
+            min-height: 100vh;
+            line-height: 1.5;
+            overflow-x: hidden;
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+
+        body.theme-menu {
+            background-color: #0f172a;
+            background-image:
+                radial-gradient(circle at 12% 8%, rgba(153, 27, 27, 0.34) 0%, transparent 42%),
+                radial-gradient(circle at 88% 12%, rgba(30, 58, 138, 0.28) 0%, transparent 42%),
+                radial-gradient(circle at 50% 90%, rgba(5, 150, 105, 0.20) 0%, transparent 45%);
+        }
+
+        /* Paletas exclusivas de fondo al ingresar a cada proyecto */
+        body.theme-p1 {
+            background-color: #07131f;
+            background-image: radial-gradient(circle at 18% 15%, rgba(2, 132, 199, 0.35), transparent 48%);
+        }
+        body.theme-p2 {
+            background-color: #061611;
+            background-image: radial-gradient(circle at 18% 15%, rgba(5, 150, 105, 0.35), transparent 48%);
+        }
+        body.theme-p3 {
+            background-color: #0f172a;
+            background-image: radial-gradient(circle at 18% 15%, rgba(124, 58, 237, 0.38), transparent 48%);
+        }
+        body.theme-p4 {
+            background-color: #190909;
+            background-image: radial-gradient(circle at 18% 15%, rgba(220, 38, 38, 0.35), transparent 48%);
+        }
+        body.theme-p5 {
+            background-color: #1a0d0a;
+            background-image: radial-gradient(circle at 18% 15%, rgba(153, 27, 27, 0.42), transparent 48%);
+        }
+
+        .hidden { display: none !important; }
+
+        /* Familias tipográficas exclusivas por proyecto */
+        .p1-font-title, .p1-font-body { font-family: 'Outfit', system-ui, sans-serif; }
+        .p2-font-title { font-family: 'Playfair Display', Georgia, serif; }
+        .p2-font-body  { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+        .p3-font-title { font-family: 'Space Grotesk', system-ui, sans-serif; }
+        .p3-font-body  { font-family: 'Inter', system-ui, sans-serif; }
+        .p4-font-title { font-family: 'Bebas Neue', Impact, sans-serif; letter-spacing: 0.05em; }
+        .p4-font-body  { font-family: 'Roboto', system-ui, sans-serif; }
+        .p5-font-title { font-family: 'Cinzel', Georgia, serif; }
+        .p5-font-body  { font-family: 'Montserrat', system-ui, sans-serif; }
+        .font-mono     { font-family: var(--font-mono); }
+
+        /* Franja Wiphala */
+        .wiphala-stripe {
+            height: 7px;
+            width: 100%;
+            background: linear-gradient(90deg,
+                #dc2626 0%, #dc2626 14.28%,
+                #ea580c 14.28%, #ea580c 28.56%,
+                #facc15 28.56%, #facc15 42.84%,
+                #ffffff 42.84%, #ffffff 57.12%,
+                #16a34a 57.12%, #16a34a 71.40%,
+                #2563eb 71.40%, #2563eb 85.68%,
+                #7e22ce 85.68%, #7e22ce 100%
+            );
+        }
+
+        /* =========================================================================
+           2. BARRA SUPERIOR Y CONTENEDORES
+           ========================================================================= */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 90;
+            background: rgba(15, 23, 42, 0.96);
+            border-bottom: 2px solid rgba(245, 158, 11, 0.4);
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0.75rem 1.25rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .brand-box {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            text-decoration: none;
+            color: #ffffff;
+        }
+
+        .brand-logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid #fbbf24;
+            background: #1e293b;
+            overflow: hidden;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .brand-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .brand-title {
+            font-family: var(--font-inst);
+            font-weight: 900;
+            font-size: 1.05rem;
+            color: #fbbf24;
+            letter-spacing: 0.03em;
+        }
+
+        .brand-sub {
+            font-size: 0.78rem;
+            color: #cbd5e1;
+        }
+
+        .nav-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Barra de acceso rápido a los 5 proyectos */
+        .quick-bar {
+            background: rgba(30, 41, 59, 0.88);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 0.5rem 1.25rem;
+        }
+
+        .quick-bar-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .quick-pill {
+            padding: 0.35rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(15, 23, 42, 0.85);
+            color: #f8fafc;
+            cursor: pointer;
+            transition: transform 0.15s ease, border-color 0.2s ease;
+        }
+
+        .quick-pill:hover {
+            transform: translateY(-1px);
+            border-color: #fbbf24;
+        }
+
+        .container {
+            max-width: 1280px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 1.5rem 1.25rem 3rem;
+        }
+
+        /* =========================================================================
+           3. BOTONES Y COMPONENTES REUTILIZABLES
+           ========================================================================= */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            padding: 0.62rem 1.05rem;
+            border-radius: 0.75rem;
+            font-weight: 700;
+            font-size: 0.86rem;
+            border: 1px solid transparent;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.15s ease, opacity 0.2s ease;
+        }
+
+        .btn:hover { transform: translateY(-1px); opacity: 0.95; }
+        .btn:active { transform: scale(0.98); }
+
+        .btn-gold { background: linear-gradient(135deg, #f59e0b, #fbbf24); color: #0f172a; }
+        .btn-emerald { background: linear-gradient(135deg, #059669, #10b981); color: #ffffff; }
+        .btn-crimson { background: linear-gradient(135deg, #991b1b, #dc2626); color: #ffffff; }
+        .btn-ghost {
+            background: rgba(30, 41, 59, 0.9);
+            color: #f8fafc;
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* =========================================================================
+           4. HERO INSTITUCIONAL Y GALERÍA CULTURAL DE ORURO
+           ========================================================================= */
+        .hero-panel {
+            background: linear-gradient(135deg, rgba(127, 29, 29, 0.55), rgba(15, 23, 42, 0.95) 55%, rgba(30, 58, 138, 0.48));
+            border: 1.5px solid rgba(251, 191, 36, 0.45);
+            border-radius: 1.4rem;
+            padding: 1.65rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .hero-grid { grid-template-columns: 1fr; text-align: center; }
+        }
+
+        .hero-emblem-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hero-emblem {
+            width: 124px;
+            height: 124px;
+            border-radius: 50%;
+            border: 3px solid #fbbf24;
+            background: #1e293b;
+            padding: 4px;
+            box-shadow: 0 0 28px rgba(245, 158, 11, 0.35);
+            overflow: hidden;
+        }
+
+        .hero-emblem img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .inst-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.32rem 0.85rem;
+            border-radius: 999px;
+            background: rgba(251, 191, 36, 0.16);
+            border: 1px solid rgba(251, 191, 36, 0.45);
+            color: #fde68a;
+            font-size: 0.78rem;
+            font-weight: 700;
+            margin-bottom: 0.65rem;
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.55rem, 3.2vw, 2.35rem);
+            font-weight: 900;
+            color: #ffffff;
+            line-height: 1.18;
+            margin-bottom: 0.65rem;
+        }
+
+        .hero-title span { color: #fbbf24; }
+
+        .hero-meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 0.75rem;
+            margin-top: 1.1rem;
+        }
+
+        .meta-chip {
+            background: rgba(15, 23, 42, 0.82);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 0.85rem;
+            padding: 0.65rem 0.9rem;
+        }
+
+        .meta-chip-label {
+            display: block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #94a3b8;
+        }
+
+        .meta-chip-value {
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: #f8fafc;
+        }
+
+        .section-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin: 1.75rem 0 1rem;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #ffffff;
+        }
+
+        .oruro-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .postal-card {
+            background: #1e293b;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 1rem;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .postal-card:hover {
+            transform: translateY(-3px);
+            border-color: #fbbf24;
+        }
+
+        .postal-art svg {
+            width: 100%;
+            height: 112px;
+            display: block;
+        }
+
+        .postal-info { padding: 0.85rem; }
+        .postal-title { font-weight: 800; font-size: 0.95rem; color: #fbbf24; margin-bottom: 0.25rem; }
+        .postal-desc { font-size: 0.8rem; color: #cbd5e1; line-height: 1.4; }
+
+        /* =========================================================================
+           5. TARJETAS DE LOS 5 PROYECTOS (CON TEMA VISUAL Y FUENTE PROPIA)
+           ========================================================================= */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+            gap: 1.35rem;
+        }
+
+        @media (max-width: 380px) {
+            .projects-grid { grid-template-columns: 1fr; }
+        }
+
+        .project-card {
+            border-radius: 1.3rem;
+            padding: 1.4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+            transition: transform 0.25s ease;
+        }
+
+        .project-card:hover { transform: translateY(-4px); }
+
+        .card-theme-p1 {
+            background: linear-gradient(155deg, #07131f, #0c2740);
+            border: 1.5px solid #0284c7;
+        }
+        .card-theme-p2 {
+            background: linear-gradient(155deg, #061611, #0b2e22);
+            border: 1.5px solid #059669;
+        }
+        .card-theme-p3 {
+            background: linear-gradient(155deg, #0f172a, #251347);
+            border: 1.5px solid #7c3aed;
+        }
+        .card-theme-p4 {
+            background: linear-gradient(155deg, #190909, #3b0d0d);
+            border: 1.5px solid #dc2626;
+        }
+        .card-theme-p5 {
+            background: linear-gradient(155deg, #1a0d0a, #421414);
+            border: 1.5px solid #eab308;
+        }
+
+        .project-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .project-num, .project-area-badge {
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+            border: 1px solid currentColor;
+        }
+
+        .project-header-row {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-icon-box {
+            width: 52px;
+            height: 52px;
+            border-radius: 0.95rem;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1.5px solid #fbbf24;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.65rem;
+            flex-shrink: 0;
+        }
+
+        .project-name { font-weight: 900; line-height: 1.2; margin-bottom: 0.2rem; }
+        .project-subtitle { font-size: 0.82rem; color: #e2e8f0; }
+
+        .team-box {
+            background: rgba(15, 23, 42, 0.82);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 0.85rem;
+            padding: 0.75rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .team-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.35rem;
+        }
+
+        .team-label { font-size: 0.74rem; font-weight: 800; text-transform: uppercase; }
+
+        .btn-edit-team {
+            background: rgba(255, 255, 255, 0.1);
+            color: #f8fafc;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 0.5rem;
+            padding: 0.2rem 0.55rem;
+            font-size: 0.72rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .team-members-text { font-size: 0.82rem; color: #f8fafc; font-weight: 600; }
+
+        .card-block {
+            background: rgba(15, 23, 42, 0.65);
+            border-radius: 0.8rem;
+            padding: 0.75rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .card-block-title { font-size: 0.76rem; font-weight: 800; margin-bottom: 0.3rem; text-transform: uppercase; }
+        .card-block-text { font-size: 0.83rem; color: #e2e8f0; line-height: 1.48; }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-top: 0.55rem;
+        }
+
+        .tech-tag {
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.2rem 0.55rem;
+            border-radius: 0.45rem;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: #e2e8f0;
+        }
+
+        .project-card-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        /* =========================================================================
+           6. VISTAS DE LOS 5 SISTEMAS INTERACTIVOS
+           ========================================================================= */
+        .app-shell {
+            border-radius: 1.4rem;
+            padding: 1.5rem;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+        }
+
+        .shell-p1 { background: #07131f; border: 2px solid #0284c7; }
+        .shell-p2 { background: #061611; border: 2px solid #059669; }
+        .shell-p3 { background: #0f172a; border: 2px solid #7c3aed; }
+        .shell-p4 { background: #190909; border: 2px solid #dc2626; }
+        .shell-p5 { background: #1a0d0a; border: 2px solid #eab308; }
+
+        .app-banner {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+            padding-bottom: 1.15rem;
+            margin-bottom: 1.35rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .form-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .panel-box {
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 1.1rem;
+            padding: 1.15rem;
+        }
+
+        .input-group { margin-bottom: 0.9rem; }
+        .input-label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 0.35rem; }
+
+        .form-control {
+            width: 100%;
+            padding: 0.68rem 0.85rem;
+            border-radius: 0.7rem;
+            background: #0f172a;
+            border: 1.5px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            font-size: 0.9rem;
+            font-family: inherit;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #fbbf24;
+        }
+
+        /* Proyecto 1: Tarjetas de Rutas */
+        .route-card {
+            background: #0f172a;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-left-width: 5px;
+            border-radius: 0.85rem;
+            padding: 0.85rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .line-pill {
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 0.8rem;
+            padding: 0.25rem 0.65rem;
+            border-radius: 0.5rem;
+        }
+
+        /* Proyecto 2: KPIs Finanzas */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .kpi-card {
+            background: #062119;
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            border-radius: 0.85rem;
+            padding: 0.8rem;
+            text-align: center;
+        }
+
+        .kpi-val {
+            font-family: var(--font-mono);
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin-top: 0.2rem;
+        }
+
+        .cost-bar-wrap {
+            background: #020617;
+            border-radius: 999px;
+            height: 14px;
+            overflow: hidden;
+            display: flex;
+            margin: 0.45rem 0 0.95rem;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        /* Proyecto 3: Fila Cero LED */
+        .ticket-display {
+            background: linear-gradient(135deg, #1e1b4b, #3b0764);
+            border: 2px dashed #db2777;
+            border-radius: 1.15rem;
+            padding: 1.25rem;
+            text-align: center;
+        }
+
+        .ticket-code {
+            font-family: 'Space Grotesk', monospace;
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            font-weight: 800;
+            color: #06b6d4;
+            letter-spacing: 0.08em;
+        }
+
+        /* Proyecto 4: Emergencias y RCP */
+        .emergency-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 0.85rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .emergency-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            padding: 0.9rem 1rem;
+            border-radius: 0.95rem;
+            background: linear-gradient(135deg, #b91c1c, #ea580c);
+            color: #ffffff;
+            text-decoration: none;
+            border: 1.5px solid #fca5a5;
+            font-weight: 700;
+        }
+
+        .guide-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .rcp-circle {
+            width: 148px;
+            height: 148px;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            background: radial-gradient(circle, #dc2626, #7f1d1d);
+            border: 4px solid #fb923c;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .rcp-circle.beat {
+            transform: scale(1.1);
+            box-shadow: 0 0 32px rgba(239, 68, 68, 0.85);
+        }
+
+        /* Proyecto 5: Quiz Vocacional */
+        .quiz-question {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(234, 179, 8, 0.25);
+            border-radius: 0.85rem;
+            padding: 0.85rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            margin-top: 0.5rem;
+        }
+
+        .quiz-opt-label {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            font-size: 0.83rem;
+            color: #f1f5f9;
+            padding: 0.42rem 0.65rem;
+            border-radius: 0.55rem;
+            background: rgba(30, 41, 59, 0.75);
+            cursor: pointer;
+        }
+
+        /* =========================================================================
+           7. MODALES, TOAST Y PIE DE PÁGINA
+           ========================================================================= */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            background: rgba(2, 6, 23, 0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal-card {
+            background: #1e293b;
+            border: 1.5px solid #fbbf24;
+            border-radius: 1.25rem;
+            padding: 1.5rem;
+            max-width: 640px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 1.25rem;
+            right: 1.25rem;
+            z-index: 250;
+            background: #0f172a;
+            color: #fbbf24;
+            border: 1.5px solid #fbbf24;
+            padding: 0.75rem 1.15rem;
+            border-radius: 0.85rem;
+            font-weight: 700;
+            font-size: 0.85rem;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+            display: none;
+        }
+
+        .toast.show { display: block; }
+
+        .footer {
+            background: #090d16;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            padding: 1.5rem 1.25rem;
+            margin-top: auto;
+        }
+
+        .footer-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+    </style>
+</head>
+<body class="theme-menu">
+
+    <!-- FRANJA SUPERIOR WIPHALA -->
+    <div class="wiphala-stripe"></div>
+
+    <!-- BARRA DE NAVEGACIÓN SUPERIOR -->
+    <header class="navbar" id="main-navbar">
+        <div class="navbar-inner">
+            <a href="#inicio" class="brand-box" onclick="navigateTo('menu'); return false;">
+                <div class="brand-logo">
+                    <img id="nav-logo-img" src="logokm2022-Photoroom.png" alt="Escudo Oficial INTFOSIN - Khana Marka" onerror="applyLogoFallback(this)">
+                </div>
+                <div>
+                    <div class="brand-title">INTFOSIN - "KHANA MARKA"</div>
+                    <div class="brand-sub">Expo Feria Tecnológica • Sistemas Informáticos — Oruro, Bolivia</div>
+                </div>
+            </a>
+
+            <div class="nav-actions">
+                <button id="btn-nav-menu" class="btn btn-gold hidden" onclick="navigateTo('menu')">
+                    <span>🏠</span>
+                    <span>Volver al Menú Principal</span>
+                </button>
+                <button class="btn btn-ghost" onclick="toggleSound()" id="btn-sound">
+                    <span id="sound-icon">🔊</span>
+                    <span id="sound-text">Audio ON</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- BARRA RÁPIDA DE ACCESO DIRECTO A LOS 5 SISTEMAS -->
+        <div class="quick-bar">
+            <div class="quick-bar-inner">
+                <span style="font-size: 0.74rem; color: #94a3b8; font-weight: 700; margin-right: 0.25rem;">Acceso rápido:</span>
+                <button class="quick-pill" onclick="navigateTo('menu')">🏠 Inicio</button>
+                <button class="quick-pill" style="border-color:#0284c7; color:#7dd3fc;" onclick="navigateTo('p1')">🚐 1. Rutas Oruro</button>
+                <button class="quick-pill" style="border-color:#059669; color:#6ee7b7;" onclick="navigateTo('p2')">💼 2. Mi Negocio</button>
+                <button class="quick-pill" style="border-color:#7c3aed; color:#d8b4fe;" onclick="navigateTo('p3')">🎫 3. Fila Cero KM</button>
+                <button class="quick-pill" style="border-color:#dc2626; color:#fca5a5;" onclick="navigateTo('p4')">🚑 4. Oruro Seguro</button>
+                <button class="quick-pill" style="border-color:#eab308; color:#fde047;" onclick="navigateTo('p5')">🎓 5. Orientador KM</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <main class="container" id="app">
+
+        <!-- =================================================================
+             VISTA 0: MENÚ PRINCIPAL (CON CONTENIDO VISIBLE INMEDIATO)
+             ================================================================= -->
+        <section id="view-menu">
+
+            <!-- HERO INSTITUCIONAL -->
+            <div class="hero-panel">
+                <div class="hero-grid">
+                    <div class="hero-emblem-wrap">
+                        <div class="hero-emblem">
+                            <img id="hero-logo-img" src="logokm2022-Photoroom.png" alt="Logo Instituto Técnico Khana Marka" onerror="applyLogoFallback(this)">
+                        </div>
+                        <span class="font-mono" style="font-size: 0.74rem; color: #fde68a; margin-top: 0.55rem; font-weight: 700;">ORURO - BOLIVIA</span>
+                    </div>
+
+                    <div>
+                        <div class="inst-pill">
+                            <span>🏛️</span>
+                            <span>Instituto Técnico de Formación Superior Intercultural "Khana Marka"</span>
+                        </div>
+                        <h1 class="hero-title">
+                            FERIA DE INNOVACIÓN Y <span>SOLUCIONES WEB</span>
+                        </h1>
+                        <p style="color: #e2e8f0; font-size: 0.96rem; max-width: 800px;">
+                            Portal oficial de exhibición de proyectos desarrollados en <strong>HTML5, CSS3 y JavaScript</strong> por estudiantes de la carrera de <strong>Sistemas Informáticos</strong>. Cada aplicación responde a una necesidad real de nuestra comunidad en Oruro y del entorno académico institucional.
+                        </p>
+
+                        <div class="hero-meta-grid">
+                            <div class="meta-chip">
+                                <span class="meta-chip-label">Asignatura</span>
+                                <span class="meta-chip-value">Diseño y Programación Web I</span>
+                            </div>
+                            <div class="meta-chip">
+                                <span class="meta-chip-label">Docente Guía</span>
+                                <span class="meta-chip-value">M.Sc. Ing. Juan Carlos Blacutt Yucra</span>
+                            </div>
+                            <div class="meta-chip">
+                                <span class="meta-chip-label">Principios Institucionales</span>
+                                <span class="meta-chip-value" style="color: #fbbf24;">Ama Sua • Ama Llulla • Ama Qhilla</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GALERÍA CULTURAL DE ORURO -->
+            <div class="section-header">
+                <h2 class="section-title">
+                    <span>🏔️</span>
+                    <span>Identidad Orureña & Contexto de Nuestras Soluciones</span>
+                </h2>
+                <span style="font-size: 0.82rem; color: #cbd5e1;">Capital del Folklore de Bolivia • 3.735 m s.n.m.</span>
+            </div>
+
+            <div class="oruro-gallery">
+                <div class="postal-card" onclick="openPostalModal('socavon')">
+                    <div class="postal-art">
+                        <svg viewBox="0 0 320 112" preserveAspectRatio="none">
+                            <rect width="320" height="112" fill="#1e3a8a"/>
+                            <polygon points="0,112 75,38 165,112" fill="#451a03"/>
+                            <polygon points="120,112 225,30 320,112" fill="#78350f"/>
+                            <rect x="132" y="50" width="56" height="44" fill="#f3f4f6"/>
+                            <polygon points="128,50 160,28 192,50" fill="#dc2626"/>
+                            <rect x="153" y="70" width="14" height="24" fill="#7f1d1d"/>
+                            <circle cx="265" cy="26" r="13" fill="#fde047"/>
+                        </svg>
+                    </div>
+                    <div class="postal-info">
+                        <div class="postal-title">Santuario del Socavón</div>
+                        <p class="postal-desc">Ícono espiritual y punto de referencia turístico al pie del cerro Pie de Gallo. <span style="color:#7dd3fc;">(Ver ficha)</span></p>
+                    </div>
+                </div>
+
+                <div class="postal-card" onclick="openPostalModal('conchupata')">
+                    <div class="postal-art">
+                        <svg viewBox="0 0 320 112" preserveAspectRatio="none">
+                            <rect width="320" height="112" fill="#7f1d1d"/>
+                            <polygon points="0,112 160,60 320,112" fill="#1f2937"/>
+                            <rect x="148" y="32" width="24" height="44" fill="#f9fafb"/>
+                            <polygon points="144,32 160,16 176,32" fill="#dc2626"/>
+                            <line x1="185" y1="20" x2="185" y2="72" stroke="#fbbf24" stroke-width="2.5"/>
+                            <rect x="185" y="20" width="28" height="6" fill="#dc2626"/>
+                            <rect x="185" y="26" width="28" height="6" fill="#facc15"/>
+                            <rect x="185" y="32" width="28" height="6" fill="#16a34a"/>
+                        </svg>
+                    </div>
+                    <div class="postal-info">
+                        <div class="postal-title">Faro del Conchupata</div>
+                        <p class="postal-desc">Monumento histórico donde se izó por primera vez la bandera tricolor boliviana en 1851. <span style="color:#7dd3fc;">(Ver ficha)</span></p>
+                    </div>
+                </div>
+
+                <div class="postal-card" onclick="openPostalModal('casco')">
+                    <div class="postal-art">
+                        <svg viewBox="0 0 320 112" preserveAspectRatio="none">
+                            <rect width="320" height="112" fill="#0f172a"/>
+                            <path d="M95,74 Q160,16 225,74 Z" fill="#f59e0b"/>
+                            <rect x="85" y="72" width="150" height="10" rx="5" fill="#d97706"/>
+                            <circle cx="160" cy="45" r="10" fill="#fef08a" stroke="#78350f" stroke-width="3"/>
+                        </svg>
+                    </div>
+                    <div class="postal-info">
+                        <div class="postal-title">Monumento Casco del Minero</div>
+                        <p class="postal-desc">Nodo vial estratégico del norte orureño y homenaje a la tradición minera. <span style="color:#7dd3fc;">(Ver ficha)</span></p>
+                    </div>
+                </div>
+
+                <div class="postal-card" onclick="openPostalModal('sajama')">
+                    <div class="postal-art">
+                        <svg viewBox="0 0 320 112" preserveAspectRatio="none">
+                            <rect width="320" height="112" fill="#1d4ed8"/>
+                            <polygon points="30,112 160,18 290,112" fill="#334155"/>
+                            <polygon points="112,54 160,18 208,54 185,48 160,60 135,48" fill="#ffffff"/>
+                            <path d="M0,96 Q160,86 320,96 L320,112 L0,112 Z" fill="#15803d"/>
+                        </svg>
+                    </div>
+                    <div class="postal-info">
+                        <div class="postal-title">Nevado Sajama (6.542 m)</div>
+                        <p class="postal-desc">La cumbre más alta de Bolivia, presente en el escudo oficial de INTFOSIN - "Khana Marka". <span style="color:#7dd3fc;">(Ver ficha)</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CATÁLOGO DE LOS 5 PROYECTOS (CON FALLBACK ESTÁTICO INICIAL + RENDER DINÁMICO) -->
+            <div class="section-header">
+                <h2 class="section-title">
+                    <span>💻</span>
+                    <span>Catálogo de Proyectos Web Funcionales (5 Soluciones)</span>
+                </h2>
+                <span style="font-size: 0.82rem; color: #fbbf24; font-weight: 700;">
+                    Cada sistema cuenta con su propia paleta de color y tipografía
+                </span>
+            </div>
+
+            <div class="projects-grid" id="projects-container">
+                <!-- Fallback estático inmediato antes de que se ejecute cualquier JS -->
+                <article class="project-card card-theme-p1 p1-font-body">
+                    <div>
+                        <div class="project-top-bar">
+                            <span class="project-num" style="color:#7dd3fc;">PROYECTO 01</span>
+                            <span class="project-area-badge" style="color:#f59e0b;">Azul Urbano • Outfit</span>
+                        </div>
+                        <div class="project-header-row">
+                            <div class="project-icon-box" style="border-color:#0284c7;">🚐</div>
+                            <div>
+                                <h3 class="project-name p1-font-title" style="color:#f59e0b; font-size:1.3rem;">¿Qué línea me lleva?</h3>
+                                <div class="project-subtitle">Monitor de Transporte Público y Rutas en Oruro</div>
+                            </div>
+                        </div>
+                        <div class="card-block">
+                            <div class="card-block-title" style="color:#7dd3fc;">🎯 Objetivo</div>
+                            <p class="card-block-text">Guía de líneas de minibuses y micros en Oruro hacia la sede de INTFOSIN - KM con tarifas en Bs. y croquis SVG.</p>
+                        </div>
+                    </div>
+                    <button class="btn" style="width:100%; background:#f59e0b; color:#07131f;" onclick="navigateTo('p1')">🚀 Abrir Sistema 1</button>
+                </article>
+
+                <article class="project-card card-theme-p2 p2-font-body">
+                    <div>
+                        <div class="project-top-bar">
+                            <span class="project-num" style="color:#6ee7b7;">PROYECTO 02</span>
+                            <span class="project-area-badge" style="color:#fbbf24;">Esmeralda • Playfair</span>
+                        </div>
+                        <div class="project-header-row">
+                            <div class="project-icon-box" style="border-color:#059669;">💼</div>
+                            <div>
+                                <h3 class="project-name p2-font-title" style="color:#fbbf24; font-size:1.3rem;">Mi Negocio en Oruro</h3>
+                                <div class="project-subtitle">Calculadora de Presupuesto y Cotizador Rápido</div>
+                            </div>
+                        </div>
+                        <div class="card-block">
+                            <div class="card-block-title" style="color:#6ee7b7;">🎯 Objetivo</div>
+                            <p class="card-block-text">Cálculo de costos reales, ganancia neta, punto de equilibrio mensual y cotizaciones por WhatsApp en Bs.</p>
+                        </div>
+                    </div>
+                    <button class="btn" style="width:100%; background:#fbbf24; color:#061611;" onclick="navigateTo('p2')">🚀 Abrir Sistema 2</button>
+                </article>
+
+                <article class="project-card card-theme-p3 p3-font-body">
+                    <div>
+                        <div class="project-top-bar">
+                            <span class="project-num" style="color:#d8b4fe;">PROYECTO 03</span>
+                            <span class="project-area-badge" style="color:#06b6d4;">Púrpura Neón • Space Grotesk</span>
+                        </div>
+                        <div class="project-header-row">
+                            <div class="project-icon-box" style="border-color:#7c3aed;">🎫</div>
+                            <div>
+                                <h3 class="project-name p3-font-title" style="color:#06b6d4; font-size:1.3rem;">Fila Cero KM</h3>
+                                <div class="project-subtitle">Sistema de Turnos y Atención Rápida sin Filas</div>
+                            </div>
+                        </div>
+                        <div class="card-block">
+                            <div class="card-block-title" style="color:#d8b4fe;">🎯 Objetivo</div>
+                            <p class="card-block-text">Tickets digitales con código QR y pantalla LED de ventanilla con aviso sonoro en vivo.</p>
+                        </div>
+                    </div>
+                    <button class="btn" style="width:100%; background:#06b6d4; color:#0f172a;" onclick="navigateTo('p3')">🚀 Abrir Sistema 3</button>
+                </article>
+
+                <article class="project-card card-theme-p4 p4-font-body">
+                    <div>
+                        <div class="project-top-bar">
+                            <span class="project-num" style="color:#fca5a5;">PROYECTO 04</span>
+                            <span class="project-area-badge" style="color:#fb923c;">Rojo Rescate • Bebas Neue</span>
+                        </div>
+                        <div class="project-header-row">
+                            <div class="project-icon-box" style="border-color:#dc2626;">🚑</div>
+                            <div>
+                                <h3 class="project-name p4-font-title" style="color:#fb923c; font-size:1.55rem;">Oruro Seguro Offline</h3>
+                                <div class="project-subtitle">Guías de Primeros Auxilios y Emergencias en Oruro</div>
+                            </div>
+                        </div>
+                        <div class="card-block">
+                            <div class="card-block-title" style="color:#fca5a5;">🎯 Objetivo</div>
+                            <p class="card-block-text">Llamada directa a emergencias de Oruro, protocolos de altura/sorojchi y metrónomo RCP a 110 BPM.</p>
+                        </div>
+                    </div>
+                    <button class="btn" style="width:100%; background:#fb923c; color:#190909;" onclick="navigateTo('p4')">🚀 Abrir Sistema 4</button>
+                </article>
+
+                <article class="project-card card-theme-p5 p5-font-body">
+                    <div>
+                        <div class="project-top-bar">
+                            <span class="project-num" style="color:#fde047;">PROYECTO 05</span>
+                            <span class="project-area-badge" style="color:#93c5fd;">Carmesí KM • Cinzel</span>
+                        </div>
+                        <div class="project-header-row">
+                            <div class="project-icon-box" style="border-color:#eab308;">🎓</div>
+                            <div>
+                                <h3 class="project-name p5-font-title" style="color:#fde047; font-size:1.25rem;">Orientador Vocacional INTFOSIN-KM</h3>
+                                <div class="project-subtitle">Test de Carrera Técnica y Simulador de Horarios</div>
+                            </div>
+                        </div>
+                        <div class="card-block">
+                            <div class="card-block-title" style="color:#fde047;">🎯 Objetivo</div>
+                            <p class="card-block-text">Test de 5 preguntas para elegir carrera técnica, ver malla curricular, turnos y becas en Khana Marka.</p>
+                        </div>
+                    </div>
+                    <button class="btn" style="width:100%; background:#fde047; color:#1a0d0a;" onclick="navigateTo('p5')">🚀 Abrir Sistema 5</button>
+                </article>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             PROYECTO 1: ¿QUÉ LÍNEA ME LLEVA?
+             Paleta: Azul Cobalto (#0284c7), Ámbar Tránsito (#f59e0b), Turquesa (#0d9488)
+             Tipografía: Outfit + JetBrains Mono
+             ================================================================= -->
+        <section id="view-p1" class="hidden">
+            <div class="app-shell shell-p1 p1-font-body">
+                <div class="app-banner">
+                    <div>
+                        <span class="project-num" style="color:#38bdf8;">PROYECTO 01 • AZUL COBALTO Y ÁMBAR • FUENTE OUTFIT</span>
+                        <h2 class="p1-font-title" style="font-size:1.8rem; font-weight:900; margin-top:0.35rem; color:#f59e0b;">
+                            🚐 "¿Qué línea me lleva?" — Transporte Público en Oruro
+                        </h2>
+                        <p style="color:#bae6fd; font-size:0.9rem;">
+                            Buscador de rutas de minibuses y micros hacia el Instituto Técnico "Khana Marka" y puntos clave de Oruro.
+                        </p>
+                    </div>
+                    <button class="btn btn-ghost" style="border-color:#0284c7;" onclick="openTechModal('p1')">📋 Ver Ficha Técnica</button>
+                </div>
+
+                <div class="form-grid-2">
+                    <div class="panel-box" style="border-color:#0284c7;">
+                        <div class="input-group">
+                            <label class="input-label" for="p1-origin" style="color:#38bdf8;">📍 Estoy en (Origen en Oruro):</label>
+                            <select id="p1-origin" class="form-control" onchange="searchOruroRoutes()">
+                                <option value="casco">Casco del Minero (Zona Norte)</option>
+                                <option value="terminal">Terminal de Buses Oruro</option>
+                                <option value="plaza10">Plaza 10 de Febrero (Centro)</option>
+                                <option value="campero">Mercado Campero / Bolívar</option>
+                                <option value="zonasud">Zona Sud / Facultad Técnica</option>
+                                <option value="pagador">Urbanización Sebastián Pagador</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="input-label" for="p1-dest" style="color:#38bdf8;">🎯 Voy hacia (Destino):</label>
+                            <select id="p1-dest" class="form-control" onchange="searchOruroRoutes()">
+                                <option value="intfosinkm" selected>🏛️ Instituto Khana Marka (INTFOSIN-KM)</option>
+                                <option value="plaza10">Plaza 10 de Febrero (Centro)</option>
+                                <option value="socavon">Santuario del Socavón</option>
+                                <option value="terminal">Terminal de Buses Oruro</option>
+                                <option value="casco">Casco del Minero (Zona Norte)</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="input-label" for="p1-vehicle" style="color:#38bdf8;">🚌 Filtro de Transporte:</label>
+                            <select id="p1-vehicle" class="form-control" onchange="searchOruroRoutes()">
+                                <option value="all">Todos (Minibuses y Micros)</option>
+                                <option value="minibus">Solo Minibuses (Bs. 1.50)</option>
+                                <option value="micro">Solo Micros (Bs. 1.40 / Est. 0.80)</option>
+                            </select>
+                        </div>
+
+                        <div style="display:flex; gap:0.6rem; flex-wrap:wrap; margin-bottom:1.1rem;">
+                            <button class="btn" style="background:#f59e0b; color:#07131f;" onclick="setQuickDestinationKM()">
+                                🏛️ Ir directo a INTFOSIN-KM
+                            </button>
+                            <button class="btn" style="background:#0d9488; color:#ffffff;" onclick="swapOruroPoints()">
+                                🔄 Invertir Origen/Destino
+                            </button>
+                        </div>
+
+                        <h3 class="p1-font-title" style="font-size:1.05rem; color:#f59e0b; margin-bottom:0.7rem;">
+                            Líneas Recomendadas y Tarifas Vigentes:
+                        </h3>
+                        <div id="p1-results"></div>
+                    </div>
+
+                    <div class="panel-box" style="border-color:#0d9488;">
+                        <h3 class="p1-font-title" style="font-size:1.05rem; color:#2dd4bf; margin-bottom:0.4rem;">
+                            🗺️ Mapa Esquemático Interactivo de Oruro
+                        </h3>
+                        <p style="font-size:0.8rem; color:#cbd5e1; margin-bottom:0.75rem;">
+                            Ruta trazada dinámicamente entre los puntos seleccionados de la ciudad.
+                        </p>
+
+                        <div style="background:#040b14; border-radius:1rem; border:1px solid #0284c7; padding:0.65rem;">
+                            <svg id="oruro-map-svg" viewBox="0 0 420 320" style="width:100%; height:auto; display:block;">
+                                <g stroke="rgba(255,255,255,0.07)" stroke-width="1">
+                                    <line x1="0" y1="60" x2="420" y2="60"/>
+                                    <line x1="0" y1="140" x2="420" y2="140"/>
+                                    <line x1="0" y1="220" x2="420" y2="220"/>
+                                    <line x1="90" y1="0" x2="90" y2="320"/>
+                                    <line x1="210" y1="0" x2="210" y2="320"/>
+                                    <line x1="330" y1="0" x2="330" y2="320"/>
+                                </g>
+                                <path d="M210,25 L210,295" stroke="#1e293b" stroke-width="12" stroke-linecap="round"/>
+                                <path d="M55,155 L365,155" stroke="#1e293b" stroke-width="10" stroke-linecap="round"/>
+                                <text x="218" y="98" fill="#64748b" font-size="9" font-family="monospace">Av. 6 de Agosto / Cívica</text>
+
+                                <path id="svg-active-route" d="" fill="none" stroke="#f59e0b" stroke-width="5" stroke-dasharray="8 6" stroke-linecap="round"/>
+
+                                <g transform="translate(210, 35)">
+                                    <circle r="11" fill="#0284c7" stroke="#ffffff" stroke-width="2"/>
+                                    <text x="16" y="4" fill="#f8fafc" font-size="11" font-weight="bold">Casco del Minero</text>
+                                </g>
+                                <g transform="translate(335, 110)">
+                                    <circle r="11" fill="#0d9488" stroke="#ffffff" stroke-width="2"/>
+                                    <text x="-45" y="-15" fill="#f8fafc" font-size="11" font-weight="bold">Terminal Buses</text>
+                                </g>
+                                <g transform="translate(75, 145)">
+                                    <circle r="11" fill="#a855f7" stroke="#ffffff" stroke-width="2"/>
+                                    <text x="-20" y="-15" fill="#f8fafc" font-size="11" font-weight="bold">Socavón</text>
+                                </g>
+                                <g transform="translate(175, 155)">
+                                    <circle r="12" fill="#10b981" stroke="#ffffff" stroke-width="2"/>
+                                    <text x="-45" y="24" fill="#f8fafc" font-size="11" font-weight="bold">Plaza 10 Febrero</text>
+                                </g>
+                                <g transform="translate(245, 175)">
+                                    <circle r="10" fill="#f97316" stroke="#ffffff" stroke-width="2"/>
+                                    <text x="14" y="4" fill="#f8fafc" font-size="11" font-weight="bold">M. Campero</text>
+                                </g>
+                                <g transform="translate(345, 225)">
+                                    <circle r="10" fill="#ec4899" stroke="#ffffff" stroke-width="2"/>
+                                    <text x="-65" y="22" fill="#f8fafc" font-size="11" font-weight="bold">Urb. S. Pagador</text>
+                                </g>
+                                <g transform="translate(155, 275)">
+                                    <circle r="11" fill="#6366f1" stroke="#ffffff" stroke-width="2"/>
+                                    <text x="-75" y="4" fill="#f8fafc" font-size="11" font-weight="bold">Zona Sud</text>
+                                </g>
+                                <g transform="translate(255, 265)">
+                                    <circle r="14" fill="#dc2626" stroke="#f59e0b" stroke-width="3"/>
+                                    <text x="18" y="4" fill="#f59e0b" font-size="12" font-weight="bold">INTFOSIN-KM</text>
+                                </g>
+                            </svg>
+                        </div>
+
+                        <div style="margin-top:0.85rem; padding:0.75rem; border-radius:0.75rem; background:rgba(13,148,136,0.18); border:1px solid #0d9488; font-size:0.8rem; color:#99f6e4;">
+                            💡 <strong>Beneficio Estudiantil:</strong> Presentando tu carnet de estudiante INTFOSIN-KM accedes al pasaje universitario diferenciado en líneas autorizadas.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             PROYECTO 2: MI NEGOCIO EN ORURO
+             Paleta: Verde Esmeralda (#059669), Dorado Comercio (#d97706), Bosque (#064e3b)
+             Tipografía: Playfair Display + Plus Jakarta Sans
+             ================================================================= -->
+        <section id="view-p2" class="hidden">
+            <div class="app-shell shell-p2 p2-font-body">
+                <div class="app-banner">
+                    <div>
+                        <span class="project-num" style="color:#6ee7b7;">PROYECTO 02 • VERDE ESMERALDA Y DORADO • FUENTE PLAYFAIR DISPLAY</span>
+                        <h2 class="p2-font-title" style="font-size:1.85rem; font-weight:900; margin-top:0.35rem; color:#fbbf24;">
+                            💼 "Mi Negocio en Oruro" — Cotizador y Punto de Equilibrio
+                        </h2>
+                        <p style="color:#a7f3d0; font-size:0.9rem;">
+                            Calculadora financiera para comerciantes y artesanos orureños en Bolivianos (Bs.).
+                        </p>
+                    </div>
+                    <button class="btn btn-ghost" style="border-color:#059669;" onclick="openTechModal('p2')">📋 Ver Ficha Técnica</button>
+                </div>
+
+                <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:1.15rem; align-items:center;">
+                    <span style="font-size:0.82rem; color:#6ee7b7; font-weight:700;">Plantillas orureñas:</span>
+                    <button class="btn btn-emerald" style="padding:0.4rem 0.75rem; font-size:0.78rem;" onclick="loadBizPreset('api')">☕ Api con Pastel</button>
+                    <button class="btn btn-emerald" style="padding:0.4rem 0.75rem; font-size:0.78rem;" onclick="loadBizPreset('careta')">👹 Careta Diablada</button>
+                    <button class="btn btn-emerald" style="padding:0.4rem 0.75rem; font-size:0.78rem;" onclick="loadBizPreset('alpaca')">🧥 Chamarra Alpaca</button>
+                </div>
+
+                <div class="form-grid-2">
+                    <div class="panel-box" style="border-color:#059669;">
+                        <div class="input-group">
+                            <label class="input-label" for="p2-name" style="color:#6ee7b7;">Producto o Servicio:</label>
+                            <input type="text" id="p2-name" class="form-control" value="Combo Api Morado con Pastel de Queso" oninput="calculateBusiness()">
+                        </div>
+
+                        <div class="form-grid-2" style="gap:0.8rem;">
+                            <div class="input-group">
+                                <label class="input-label" for="p2-unit-cost" style="color:#6ee7b7;">Costo Insumos / Unidad (Bs.):</label>
+                                <input type="number" id="p2-unit-cost" class="form-control" value="6.50" min="0" step="0.5" oninput="calculateBusiness()">
+                            </div>
+                            <div class="input-group">
+                                <label class="input-label" for="p2-fixed-costs" style="color:#6ee7b7;">Gastos Fijos Mes (Bs.):</label>
+                                <input type="number" id="p2-fixed-costs" class="form-control" value="1200" min="0" step="50" oninput="calculateBusiness()">
+                            </div>
+                        </div>
+
+                        <div class="form-grid-2" style="gap:0.8rem;">
+                            <div class="input-group">
+                                <label class="input-label" for="p2-units-month" style="color:#6ee7b7;">Unidades / Mes:</label>
+                                <input type="number" id="p2-units-month" class="form-control" value="300" min="1" step="10" oninput="calculateBusiness()">
+                            </div>
+                            <div class="input-group">
+                                <label class="input-label" for="p2-margin" style="color:#6ee7b7;">Ganancia Deseada (%):</label>
+                                <input type="number" id="p2-margin" class="form-control" value="35" min="1" max="300" step="5" oninput="calculateBusiness()">
+                            </div>
+                        </div>
+
+                        <div class="form-grid-2" style="gap:0.8rem;">
+                            <div class="input-group">
+                                <label class="input-label" for="p2-delivery" style="color:#6ee7b7;">Delivery Urbano Oruro (Bs.):</label>
+                                <input type="number" id="p2-delivery" class="form-control" value="5.00" min="0" step="1" oninput="calculateBusiness()">
+                            </div>
+                            <div class="input-group">
+                                <label class="input-label" for="p2-qr-fee" style="color:#6ee7b7;">Comisión QR / Empaque (%):</label>
+                                <input type="number" id="p2-qr-fee" class="form-control" value="2" min="0" max="30" step="0.5" oninput="calculateBusiness()">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel-box" style="border-color:#d97706;">
+                        <h3 class="p2-font-title" style="font-size:1.15rem; color:#fbbf24; margin-bottom:0.85rem;">
+                            📊 Resultados Financieros en Tiempo Real
+                        </h3>
+
+                        <div class="kpi-grid">
+                            <div class="kpi-card">
+                                <span style="font-size:0.7rem; color:#a7f3d0;">COSTO REAL / UNIDAD</span>
+                                <div class="kpi-val" id="p2-res-realcost" style="color:#6ee7b7;">Bs. 10.71</div>
+                            </div>
+                            <div class="kpi-card">
+                                <span style="font-size:0.7rem; color:#a7f3d0;">PRECIO SUGERIDO</span>
+                                <div class="kpi-val" id="p2-res-price" style="color:#fbbf24;">Bs. 14.46</div>
+                            </div>
+                            <div class="kpi-card">
+                                <span style="font-size:0.7rem; color:#a7f3d0;">GANANCIA NETA / UNID.</span>
+                                <div class="kpi-val" id="p2-res-profit" style="color:#34d399;">Bs. 3.75</div>
+                            </div>
+                            <div class="kpi-card">
+                                <span style="font-size:0.7rem; color:#a7f3d0;">PUNTO DE EQUILIBRIO</span>
+                                <div class="kpi-val" id="p2-res-breakeven" style="color:#fca5a5;">155 unid.</div>
+                            </div>
+                        </div>
+
+                        <div style="font-size:0.76rem; color:#d1fae5; display:flex; justify-content:space-between;">
+                            <span>Desglose del Precio:</span>
+                            <span id="p2-bar-legend">Insumos • Gastos Fijos • Ganancia</span>
+                        </div>
+                        <div class="cost-bar-wrap">
+                            <div id="p2-bar-insumos" style="background:#0284c7; width:46%;"></div>
+                            <div id="p2-bar-fijos" style="background:#d97706; width:28%;"></div>
+                            <div id="p2-bar-ganancia" style="background:#10b981; width:26%;"></div>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="input-label" style="color:#6ee7b7;">🧾 Ficha Cotización para Cliente:</label>
+                            <textarea id="p2-quote-preview" class="form-control font-mono" rows="5" readonly style="font-size:0.78rem;"></textarea>
+                        </div>
+
+                        <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
+                            <button class="btn btn-gold" onclick="copyBusinessQuote()">📋 Copiar Cotización</button>
+                            <a id="p2-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-emerald">
+                                💬 Enviar por WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             PROYECTO 3: FILA CERO KM
+             Paleta: Púrpura Neón (#7c3aed), Magenta (#db2777), Cian LED (#06b6d4)
+             Tipografía: Space Grotesk + Inter
+             ================================================================= -->
+        <section id="view-p3" class="hidden">
+            <div class="app-shell shell-p3 p3-font-body">
+                <div class="app-banner">
+                    <div>
+                        <span class="project-num" style="color:#d8b4fe;">PROYECTO 03 • PÚRPURA NEÓN Y CIAN LED • FUENTE SPACE GROTESK</span>
+                        <h2 class="p3-font-title" style="font-size:1.85rem; font-weight:800; margin-top:0.35rem; color:#06b6d4;">
+                            🎫 "Fila Cero KM" — Turnos Digitales con Ticket QR
+                        </h2>
+                        <p style="color:#e9d5ff; font-size:0.9rem;">
+                            Sincronización en vivo entre el móvil del visitante (QR) y la pantalla LED del stand.
+                        </p>
+                    </div>
+                    <button class="btn btn-ghost" style="border-color:#7c3aed;" onclick="openTechModal('p3')">📋 Ver Ficha Técnica</button>
+                </div>
+
+                <div class="form-grid-2">
+                    <div class="panel-box" style="border-color:#db2777;">
+                        <h3 class="p3-font-title" style="font-size:1.1rem; color:#f472b6; margin-bottom:0.85rem;">
+                            📱 Vista Visitante (Generador QR)
+                        </h3>
+
+                        <div class="input-group">
+                            <label class="input-label" for="p3-visitor-name" style="color:#e9d5ff;">Nombre del Visitante / Estudiante:</label>
+                            <input type="text" id="p3-visitor-name" class="form-control" placeholder="Ej. Carla Mamani">
+                        </div>
+
+                        <div class="input-group">
+                            <label class="input-label" for="p3-service" style="color:#e9d5ff;">Trámite o Consulta:</label>
+                            <select id="p3-service" class="form-control">
+                                <option value="Inscripciones INTFOSIN-KM">Inscripciones INTFOSIN - KM</option>
+                                <option value="Certificados e Historial">Certificados e Historial Académico</option>
+                                <option value="Kardex y Notas">Kardex y Consulta de Notas</option>
+                                <option value="Consulta Stand Feria Web I">Consulta Stand Feria Web I</option>
+                            </select>
+                        </div>
+
+                        <button class="btn" style="width:100%; padding:0.8rem; margin-bottom:1rem; background:linear-gradient(135deg,#7c3aed,#db2777); color:#ffffff;" onclick="generateQueueTicket()">
+                            🎟️ Obtener Ticket Digital QR
+                        </button>
+
+                        <div id="p3-my-ticket-box" class="ticket-display hidden">
+                            <span style="font-size:0.75rem; color:#f472b6; text-transform:uppercase; font-weight:700;">Ticket Digital Asignado</span>
+                            <div class="ticket-code" id="p3-my-code">KM-006</div>
+                            <!-- Código QR SVG generado dinámicamente -->
+                            <div id="p3-qr-svg-wrap" style="margin:0.5rem auto; width:86px; height:86px; background:#ffffff; padding:6px; border-radius:0.5rem;"></div>
+                            <div id="p3-my-service" style="font-weight:700; color:#ffffff; margin-bottom:0.25rem;"></div>
+                            <div id="p3-my-wait" style="font-size:0.8rem; color:#06b6d4;"></div>
+                        </div>
+                    </div>
+
+                    <div class="panel-box" style="border-color:#7c3aed;">
+                        <h3 class="p3-font-title" style="font-size:1.1rem; color:#06b6d4; margin-bottom:0.85rem;">
+                            🖥️ Pantalla LED de Stand / Ventanilla
+                        </h3>
+
+                        <div class="ticket-display" style="background:linear-gradient(135deg,#020617,#2e1065); margin-bottom:1rem;">
+                            <span style="font-size:0.76rem; color:#06b6d4; font-weight:700;">TURNO EN ATENCIÓN ACTUAL</span>
+                            <div class="ticket-code" id="p3-current-serving">KM-003</div>
+                            <div id="p3-current-person" style="font-size:0.95rem; color:#f8fafc; font-weight:600;">Visitante Feria — Información</div>
+                        </div>
+
+                        <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;">
+                            <button class="btn btn-emerald" style="flex:1;" onclick="callNextTicket()">🔔 Llamar Siguiente</button>
+                            <button class="btn" style="background:#7c3aed; color:#ffffff;" onclick="recallCurrentTicket()">📢 Re-llamar</button>
+                            <button class="btn btn-ghost" onclick="markTicketServed()">✅ Atendido</button>
+                            <button class="btn btn-crimson" onclick="resetQueueSystem()">🔄 Reiniciar</button>
+                        </div>
+
+                        <div style="display:flex; justify-content:space-between; font-size:0.82rem; color:#e9d5ff; margin-bottom:0.45rem;">
+                            <span>Tickets en sala de espera:</span>
+                            <strong id="p3-waiting-count" style="color:#06b6d4;">2 tickets</strong>
+                        </div>
+                        <div id="p3-queue-list" style="max-height:150px; overflow-y:auto; display:flex; flex-direction:column; gap:0.4rem;"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             PROYECTO 4: ORURO SEGURO OFFLINE
+             Paleta: Rojo Emergencia (#dc2626), Naranja Rescate (#ea580c)
+             Tipografía: Bebas Neue + Roboto
+             ================================================================= -->
+        <section id="view-p4" class="hidden">
+            <div class="app-shell shell-p4 p4-font-body">
+                <div class="app-banner">
+                    <div>
+                        <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center;">
+                            <span class="project-num" style="color:#fca5a5;">PROYECTO 04 • ROJO EMERGENCIA Y NARANJA • FUENTE BEBAS NEUE</span>
+                            <span class="tech-tag" style="color:#6ee7b7; border-color:#10b981;">● 100% OPERATIVO OFFLINE</span>
+                        </div>
+                        <h2 class="p4-font-title" style="font-size:2.1rem; margin-top:0.35rem; color:#ffffff;">
+                            🚑 "ORURO SEGURO OFFLINE" — EMERGENCIAS Y PRIMEROS AUXILIOS
+                        </h2>
+                        <p style="color:#fecaca; font-size:0.9rem;">
+                            Llamada directa a servicios de emergencia en Oruro, guías médicas de altura y metrónomo RCP a 110 BPM.
+                        </p>
+                    </div>
+                    <button class="btn btn-ghost" style="border-color:#dc2626;" onclick="openTechModal('p4')">📋 Ver Ficha Técnica</button>
+                </div>
+
+                <h3 class="p4-font-title" style="font-size:1.35rem; color:#fb923c; margin-bottom:0.75rem;">
+                    📞 MARCACIÓN DIRECTA EN ORURO, BOLIVIA:
+                </h3>
+                <div class="emergency-grid">
+                    <a href="tel:110" class="emergency-btn">
+                        <span style="font-size:1.75rem;">🚓</span>
+                        <div>
+                            <div class="p4-font-title" style="font-size:1.5rem; line-height:1;">110</div>
+                            <div style="font-size:0.8rem;">Radio Patrullas Oruro</div>
+                        </div>
+                    </a>
+                    <a href="tel:119" class="emergency-btn">
+                        <span style="font-size:1.75rem;">🚒</span>
+                        <div>
+                            <div class="p4-font-title" style="font-size:1.5rem; line-height:1;">119</div>
+                            <div style="font-size:0.8rem;">Bomberos Calama Oruro</div>
+                        </div>
+                    </a>
+                    <a href="tel:165" class="emergency-btn">
+                        <span style="font-size:1.75rem;">🏥</span>
+                        <div>
+                            <div class="p4-font-title" style="font-size:1.5rem; line-height:1;">165 / 5250966</div>
+                            <div style="font-size:0.8rem;">Hospital General S.J. de Dios</div>
+                        </div>
+                    </a>
+                    <a href="tel:156" class="emergency-btn">
+                        <span style="font-size:1.75rem;">🛡️</span>
+                        <div>
+                            <div class="p4-font-title" style="font-size:1.5rem; line-height:1;">156 / SAR</div>
+                            <div style="font-size:0.8rem;">SAR Bolivia / Defensoría</div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="form-grid-2">
+                    <div class="panel-box" style="border-color:#dc2626;">
+                        <h3 class="p4-font-title" style="font-size:1.35rem; color:#fbbf24; margin-bottom:0.75rem;">
+                            🩺 GUÍAS PASO A PASO (CONTEXTO ALTIPLANO):
+                        </h3>
+                        <div class="guide-tabs">
+                            <button class="btn btn-crimson" onclick="selectFirstAidGuide('sorojchi')">🏔️ Sorojchi (3.735 m)</button>
+                            <button class="btn btn-ghost" onclick="selectFirstAidGuide('heimlich')">🫁 Atragantamiento</button>
+                            <button class="btn btn-ghost" onclick="selectFirstAidGuide('quemaduras')">🔥 Quemaduras</button>
+                            <button class="btn btn-ghost" onclick="selectFirstAidGuide('hemorragia')">🩹 Hemorragias</button>
+                        </div>
+                        <div id="p4-guide-content" style="background:#0f172a; border-radius:0.9rem; padding:1rem; border:1px solid #dc2626;"></div>
+                    </div>
+
+                    <div class="panel-box" style="text-align:center; border-color:#ea580c;">
+                        <h3 class="p4-font-title" style="font-size:1.4rem; color:#fb923c; margin-bottom:0.35rem;">
+                            💓 METRÓNOMO RCP (110 COMPRESIONES / MIN)
+                        </h3>
+                        <p style="font-size:0.82rem; color:#fecaca; margin-bottom:1rem;">
+                            Ciclo estándar de reanimación: 30 compresiones torácicas seguidas de 2 ventilaciones.
+                        </p>
+
+                        <div id="rcp-visual" class="rcp-circle">
+                            <span class="p4-font-title" id="rcp-count" style="font-size:2.1rem; color:#ffffff; line-height:1;">0 / 30</span>
+                            <span style="font-size:0.68rem; color:#fde68a; font-weight:700;">COMPRESIONES</span>
+                        </div>
+
+                        <div id="rcp-instruction" style="font-weight:700; color:#fbbf24; margin-bottom:1rem; font-size:0.9rem;">
+                            Pulsa INICIAR para activar el pulso sonoro y visual
+                        </div>
+
+                        <button id="btn-rcp-toggle" class="btn btn-crimson" onclick="toggleRcpMetronome()">
+                            ▶️ Iniciar Metrónomo RCP
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             PROYECTO 5: ORIENTADOR VOCACIONAL INTFOSIN-KM
+             Paleta: Carmesí Institucional (#991b1b), Oro Solar (#eab308), Azul Sajama (#1e3a8a)
+             Tipografía: Cinzel + Montserrat
+             ================================================================= -->
+        <section id="view-p5" class="hidden">
+            <div class="app-shell shell-p5 p5-font-body">
+                <div class="app-banner">
+                    <div>
+                        <span class="project-num" style="color:#fde047;">PROYECTO 05 • CARMESÍ KHANA MARKA Y ORO SOLAR • FUENTE CINZEL</span>
+                        <h2 class="p5-font-title" style="font-size:1.75rem; font-weight:900; margin-top:0.35rem; color:#fde047;">
+                            🎓 Orientador Vocacional y Simulador INTFOSIN - KM
+                        </h2>
+                        <p style="color:#fef3c7; font-size:0.9rem;">
+                            Test interactivo de 5 preguntas para descubrir tu carrera técnica ideal, turno y beneficios de beca.
+                        </p>
+                    </div>
+                    <button class="btn btn-ghost" style="border-color:#eab308;" onclick="openTechModal('p5')">📋 Ver Ficha Técnica</button>
+                </div>
+
+                <div class="form-grid-2">
+                    <div class="panel-box" style="border-color:#991b1b;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.8rem;">
+                            <h3 class="p5-font-title" style="font-size:1.05rem; color:#fde047;">
+                                📝 Test Vocacional (5 Preguntas):
+                            </h3>
+                            <button class="btn btn-ghost" style="padding:0.3rem 0.65rem; font-size:0.75rem;" onclick="resetVocationalTest()">
+                                🔄 Reiniciar
+                            </button>
+                        </div>
+
+                        <div id="p5-quiz-list"></div>
+
+                        <button class="btn btn-gold" style="width:100%; padding:0.85rem;" onclick="evaluateVocationalTest()">
+                            ✨ Calcular Carrera Recomendada
+                        </button>
+                    </div>
+
+                    <div class="panel-box" style="border-color:#eab308;">
+                        <h3 class="p5-font-title" style="font-size:1.05rem; color:#93c5fd; margin-bottom:0.8rem;">
+                            🎯 Carrera Sugerida, Malla Curricular y Turnos
+                        </h3>
+
+                        <div style="background:#140908; border:1.5px solid #eab308; border-radius:1rem; padding:1.1rem; margin-bottom:1rem;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.4rem;">
+                                <span class="tech-tag" style="color:#fde047; border-color:#eab308;">Técnico Superior</span>
+                                <span id="p5-affinity-badge" class="font-mono" style="font-size:0.78rem; color:#34d399; font-weight:800;">Afinidad: 96%</span>
+                            </div>
+                            <h4 id="p5-career-title" class="p5-font-title" style="font-size:1.22rem; font-weight:900; color:#fde047; margin:0.45rem 0;">
+                                Sistemas Informáticos — Desarrollo Web y Software
+                            </h4>
+                            <p id="p5-career-desc" style="font-size:0.85rem; color:#f8fafc; margin-bottom:0.7rem;">
+                                Formación integral en diseño y programación web, desarrollo de aplicaciones, bases de datos y soporte técnico en Oruro.
+                            </p>
+                            <div style="font-size:0.8rem; color:#93c5fd; font-weight:700;" id="p5-career-modules">
+                                Módulos clave: Diseño y Programación Web I-II • Programación • Base de Datos • Redes
+                            </div>
+                        </div>
+
+                        <div class="form-grid-2" style="gap:0.75rem;">
+                            <div class="input-group">
+                                <label class="input-label" for="p5-shift" style="color:#fde047;">🕒 Turno Preferido:</label>
+                                <select id="p5-shift" class="form-control" onchange="updateAdmissionWaLink()">
+                                    <option value="Turno Mañana (08:00 - 12:00)">Mañana (08:00 - 12:00)</option>
+                                    <option value="Turno Tarde (14:00 - 18:00)">Tarde (14:00 - 18:00)</option>
+                                    <option value="Turno Noche (18:30 - 22:00)">Noche (18:30 - 22:00) — Trabajadores</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label class="input-label" for="p5-scholarship" style="color:#fde047;">🏅 Modalidad / Beca:</label>
+                                <select id="p5-scholarship" class="form-control" onchange="updateAdmissionWaLink()">
+                                    <option value="Inscripción Regular (Matrícula Accesible)">Inscripción Regular</option>
+                                    <option value="Postulación Beca Excelencia Bachiller">Beca Excelencia Bachiller</option>
+                                    <option value="Convenio Institucional / Intercultural">Convenio Institucional</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="input-label" for="p5-applicant" style="color:#fde047;">👤 Tu Nombre Completo:</label>
+                            <input type="text" id="p5-applicant" class="form-control" placeholder="Ej. Luis Fernando Quispe" oninput="updateAdmissionWaLink()">
+                        </div>
+
+                        <div id="p5-shift-info" style="background:rgba(30,58,138,0.35); border:1px solid #3b82f6; border-radius:0.75rem; padding:0.65rem 0.85rem; font-size:0.8rem; color:#dbeafe; margin-bottom:0.85rem;">
+                            ✅ Título en Provisión Nacional • Turno Mañana seleccionado • Pasantías garantizadas en Oruro.
+                        </div>
+
+                        <a id="p5-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-emerald" style="width:100%; padding:0.85rem;">
+                            📲 Consultar Admisión en Secretaría INTFOSIN-KM (WhatsApp)
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODAL 1: FICHA TÉCNICA COMPLETA -->
+    <div id="tech-modal" class="modal-backdrop hidden" onclick="if(event.target === this) closeTechModal()">
+        <div class="modal-card">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; margin-bottom:1rem;">
+                <div>
+                    <span class="project-num" id="tm-badge" style="color:#fbbf24;">FICHA TÉCNICA</span>
+                    <h3 style="font-size:1.3rem; font-weight:800; color:#ffffff; margin-top:0.35rem;" id="tm-title"></h3>
+                </div>
+                <button class="btn btn-ghost" onclick="closeTechModal()">✖</button>
+            </div>
+
+            <div class="card-block">
+                <div class="card-block-title" style="color:#fbbf24;">👥 Integrantes / Ubicación</div>
+                <p class="card-block-text" id="tm-team" style="color:#fde68a; font-weight:700;"></p>
+            </div>
+
+            <div class="card-block">
+                <div class="card-block-title" style="color:#7dd3fc;">🎯 Objetivo y Problema que Resuelve</div>
+                <p class="card-block-text" id="tm-objective"></p>
+            </div>
+
+            <div class="card-block">
+                <div class="card-block-title" style="color:#6ee7b7;">⚙️ Desarrollo Técnico</div>
+                <p class="card-block-text" id="tm-development"></p>
+                <div class="tech-tags" id="tm-tags"></div>
+            </div>
+
+            <div style="display:flex; justify-content:flex-end; gap:0.75rem; margin-top:1.25rem;">
+                <button class="btn btn-ghost" onclick="closeTechModal()">Cerrar</button>
+                <button class="btn btn-gold" id="tm-launch-btn">🚀 Abrir Sistema</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: EDITAR INTEGRANTES -->
+    <div id="team-modal" class="modal-backdrop hidden" onclick="if(event.target === this) closeTeamModal()">
+        <div class="modal-card" style="max-width:460px;">
+            <span class="project-num" style="color:#fbbf24;">PERSONALIZACIÓN DE EQUIPO</span>
+            <h3 id="edit-team-title" style="font-size:1.15rem; font-weight:800; margin:0.5rem 0 0.75rem;">
+                Editar Integrantes
+            </h3>
+            <div class="input-group">
+                <label class="input-label" for="edit-team-input">Nombres de los Estudiantes Expositores:</label>
+                <textarea id="edit-team-input" class="form-control" rows="4"></textarea>
+            </div>
+            <div style="display:flex; justify-content:flex-end; gap:0.65rem;">
+                <button class="btn btn-ghost" onclick="closeTeamModal()">Cancelar</button>
+                <button class="btn btn-gold" onclick="saveTeamMembers()">💾 Guardar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTIFICACIÓN TOAST -->
+    <div id="toast" class="toast"></div>
+
+    <!-- PIE DE PÁGINA INSTITUCIONAL -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div style="display:flex; align-items:center; gap:0.85rem;">
+                <img src="logokm2022-Photoroom.png" alt="Logo KM" style="width:42px; height:42px; border-radius:50%; object-fit:contain; background:#1e293b;" onerror="applyLogoFallback(this)">
+                <div>
+                    <div style="font-weight:800; font-size:0.88rem; color:#fbbf24;">
+                        Instituto Técnico de Formación Superior Intercultural "Khana Marka" (INTFOSIN - KM)
+                    </div>
+                    <div style="font-size:0.78rem; color:#cbd5e1;">
+                        Carrera: Sistemas Informáticos • Diseño y Programación Web I • Docente: M.Sc. Ing. Juan Carlos Blacutt Yucra
+                    </div>
+                </div>
+            </div>
+            <div style="font-size:0.78rem; color:#94a3b8;">
+                <div>Oruro, Bolivia • <span style="color:#fde68a;">"Ama Sua, Ama Llulla, Ama Qhilla"</span></div>
+                <a href="https://khanamarka.com.bo" target="_blank" rel="noopener noreferrer" style="color:#34d399; text-decoration:none; font-weight:700;">
+                    🌐 khanamarka.com.bo
+                </a>
+            </div>
+        </div>
+        <div class="wiphala-stripe" style="margin-top:1rem; border-radius:999px;"></div>
+    </footer>
+
+    <!-- =========================================================================
+         SCRIPT PRINCIPAL (SEGURO EN IFRAMES, CON TRY/CATCH Y ARRANQUE INMEDIATO)
+         ========================================================================= -->
+    <script>
+        /* 1. ALMACENAMIENTO SEGURO EN MEMORIA + LOCALSTORAGE (EVITA ERROR EN IFRAMES) */
+        const MemoryStore = {};
+        function safeGet(key, fallback = null) {
+            try {
+                const v = window.localStorage.getItem(key);
+                return v !== null ? v : (MemoryStore[key] !== undefined ? MemoryStore[key] : fallback);
+            } catch (e) {
+                return MemoryStore[key] !== undefined ? MemoryStore[key] : fallback;
+            }
+        }
+        function safeSet(key, val) {
+            MemoryStore[key] = val;
+            try {
+                window.localStorage.setItem(key, val);
+            } catch (e) {}
+        }
+
+        /* 2. ESCUDO OFICIAL SVG INTFOSIN-KM */
+        const KM_SHIELD_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(`
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+                <circle cx="120" cy="120" r="115" fill="#f59e0b" stroke="#8b0000" stroke-width="6"/>
+                <circle cx="120" cy="120" r="90" fill="#8b0000" stroke="#ffffff" stroke-width="3"/>
+                <polygon points="120,44 164,96 76,96" fill="#94a3b8"/>
+                <polygon points="120,44 142,70 98,70" fill="#ffffff"/>
+                <path d="M104,35 Q120,27 136,35 Q120,32 104,35 Z" fill="#111827"/>
+                <g transform="translate(56, 86) rotate(-18)">
+                    <rect x="0" y="0" width="12" height="12" fill="#dc2626"/>
+                    <rect x="12" y="0" width="12" height="12" fill="#f97316"/>
+                    <rect x="24" y="0" width="12" height="12" fill="#facc15"/>
+                    <rect x="0" y="12" width="12" height="12" fill="#ffffff"/>
+                    <rect x="12" y="12" width="12" height="12" fill="#16a34a"/>
+                    <rect x="24" y="12" width="12" height="12" fill="#2563eb"/>
+                    <rect x="0" y="24" width="12" height="12" fill="#7e22ce"/>
+                    <rect x="12" y="24" width="12" height="12" fill="#dc2626"/>
+                    <rect x="24" y="24" width="12" height="12" fill="#facc15"/>
+                </g>
+                <polygon points="168,78 190,88 168,98 146,88" fill="#111827"/>
+                <text x="120" y="154" font-family="Arial, sans-serif" font-weight="900" font-size="16" fill="#fbbf24" text-anchor="middle">KHANA MARKA</text>
+                <text x="120" y="173" font-family="Arial, sans-serif" font-weight="800" font-size="12" fill="#ffffff" text-anchor="middle">INTFOSIN - KM</text>
+                <text x="120" y="224" font-family="Arial, sans-serif" font-weight="900" font-size="11" fill="#7f1d1d" text-anchor="middle">ORURO BOLIVIA</text>
+            </svg>
+        `);
+
+        function applyLogoFallback(img) {
+            if (!img) return;
+            img.onerror = null;
+            img.src = KM_SHIELD_SVG;
+        }
+
+        /* 3. MOTOR DE AUDIO WEB AUDIO API */
+        const AudioEngine = {
+            ctx: null,
+            enabled: true,
+            init() {
+                try {
+                    if (!this.ctx) {
+                        const AC = window.AudioContext || window.webkitAudioContext;
+                        if (AC) this.ctx = new AC();
+                    }
+                    if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+                } catch (e) {}
+            },
+            beep(freq = 660, duration = 0.14, type = 'sine', vol = 0.15) {
+                if (!this.enabled) return;
+                this.init();
+                if (!this.ctx) return;
+                try {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+                    gain.gain.setValueAtTime(vol, this.ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + duration);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start();
+                    osc.stop(this.ctx.currentTime + duration);
+                } catch (e) {}
+            },
+            chime() {
+                this.beep(587.33, 0.18, 'triangle', 0.18);
+                setTimeout(() => this.beep(880, 0.28, 'triangle', 0.18), 140);
+            }
+        };
+
+        function toggleSound() {
+            AudioEngine.enabled = !AudioEngine.enabled;
+            document.getElementById('sound-icon').textContent = AudioEngine.enabled ? '🔊' : '🔇';
+            document.getElementById('sound-text').textContent = AudioEngine.enabled ? 'Audio ON' : 'Silencio';
+            if (AudioEngine.enabled) AudioEngine.beep(720, 0.1);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        /* 4. DATOS DE LOS 5 PROYECTOS CON PALETAS Y TIPOGRAFÍAS EXCLUSIVAS */
+        const PROJECTS_DATA = {
+            p1: {
+                id: 'p1',
+                num: 'PROYECTO 01',
+                cardTheme: 'card-theme-p1',
+                titleFont: 'p1-font-title',
+                bodyFont: 'p1-font-body',
+                accentColor: '#f59e0b',
+                badgeColor: '#38bdf8',
+                icon: '🚐',
+                name: '¿Qué línea me lleva?',
+                subtitle: 'Monitor de Transporte Público y Rutas en Oruro',
+                styleLabel: 'Azul Cobalto • Outfit',
+                defaultTeam: 'Equipo Sajama — Univ. Jhonatan Quispe, Univ. Paola Condori, Univ. Kevin Choque',
+                objective: 'Orientar a estudiantes nuevos y visitantes en Oruro sobre qué línea de minibús o micro (Verde, Rojo, Azul, Celeste) tomar desde cualquier punto hasta la sede de INTFOSIN - KM.',
+                development: 'SPA en JavaScript puro con motor de búsqueda origen-destino, filtro por tipo de transporte, tarifas diferenciadas en Bs. y mapa esquemático SVG dinámico de Oruro.',
+                tags: ['HTML5 Semántico', 'CSS3 Grid', 'JS ES6', 'Mapa SVG Dinámico']
+            },
+            p2: {
+                id: 'p2',
+                num: 'PROYECTO 02',
+                cardTheme: 'card-theme-p2',
+                titleFont: 'p2-font-title',
+                bodyFont: 'p2-font-body',
+                accentColor: '#fbbf24',
+                badgeColor: '#6ee7b7',
+                icon: '💼',
+                name: 'Mi Negocio en Oruro',
+                subtitle: 'Calculadora de Presupuesto y Cotizador Rápido',
+                styleLabel: 'Esmeralda • Playfair Display',
+                defaultTeam: 'Equipo Conchupata — Univ. Abigail Mamani, Univ. Rodrigo Flores, Univ. Lizeth Huanca',
+                objective: 'Ayudar a comerciantes y artesanos orureños a calcular costos reales, comisiones QR/delivery, punto de equilibrio mensual y generar cotizaciones por WhatsApp.',
+                development: 'Cálculo financiero reactivo en tiempo real, barra visual de desglose del precio, plantillas de rubros típicos de Oruro e integración con portapapeles y WhatsApp.',
+                tags: ['Finanzas en Bs.', 'WhatsApp API', 'Barra Visual', 'Portapapeles']
+            },
+            p3: {
+                id: 'p3',
+                num: 'PROYECTO 03',
+                cardTheme: 'card-theme-p3',
+                titleFont: 'p3-font-title',
+                bodyFont: 'p3-font-body',
+                accentColor: '#06b6d4',
+                badgeColor: '#d8b4fe',
+                icon: '🎫',
+                name: 'Fila Cero KM',
+                subtitle: 'Sistema de Turnos y Atención Rápida sin Filas',
+                styleLabel: 'Púrpura Neón • Space Grotesk',
+                defaultTeam: 'Equipo Socavón — Univ. Brayan Ticona, Univ. Daniela Vargas, Univ. Marcelo Apaza',
+                objective: 'Eliminar las filas presenciales en trámites académicos (inscripciones, certificados, kardex) mediante tickets QR sincronizados con pantalla LED de ventanilla.',
+                development: 'Arquitectura dual (Móvil QR + Pantalla LED de Stand) con generación de QR vectorial SVG y alertas sonoras sintetizadas mediante Web Audio API.',
+                tags: ['QR SVG Dinámico', 'Web Audio API', 'Pantalla LED', 'Sincronización']
+            },
+            p4: {
+                id: 'p4',
+                num: 'PROYECTO 04',
+                cardTheme: 'card-theme-p4',
+                titleFont: 'p4-font-title',
+                bodyFont: 'p4-font-body',
+                accentColor: '#fb923c',
+                badgeColor: '#fca5a5',
+                icon: '🚑',
+                name: 'Oruro Seguro Offline',
+                subtitle: 'Guías de Primeros Auxilios y Emergencias en Oruro',
+                styleLabel: 'Rojo Rescate • Bebas Neue',
+                defaultTeam: 'Equipo Wiphala — Univ. Sofía Colque, Univ. Diego Alarcón, Univ. Nayeli Ramos',
+                objective: 'Brindar marcación rápida sin internet a emergencias reales de Oruro (110, 119, Hospital General, 156) y protocolos de sorojchi, Heimlich y RCP.',
+                development: 'Enlaces telefónicos nativos (tel:), protocolos médicos contextualizados al altiplano y metrónomo audiovisual programado a 110 BPM con Web Audio API.',
+                tags: ['100% Offline', 'Enlaces tel:', 'Metrónomo RCP 110 BPM', 'Web Audio API']
+            },
+            p5: {
+                id: 'p5',
+                num: 'PROYECTO 05',
+                cardTheme: 'card-theme-p5',
+                titleFont: 'p5-font-title',
+                bodyFont: 'p5-font-body',
+                accentColor: '#fde047',
+                badgeColor: '#93c5fd',
+                icon: '🎓',
+                name: 'Orientador Vocacional INTFOSIN-KM',
+                subtitle: 'Test de Carrera Técnica y Simulador de Horarios',
+                styleLabel: 'Carmesí KM • Cinzel',
+                defaultTeam: 'Equipo Khana Marka — Univ. Gabriel Nina, Univ. Melany Copa, Univ. Fernando Yujra',
+                objective: 'Orientar a bachilleres hacia su carrera técnica ideal dentro del Instituto "Khana Marka", mostrando malla curricular, turnos, becas y contacto directo a Secretaría.',
+                development: 'Algoritmo ponderado de 5 preguntas, simulador de turnos (Mañana, Tarde, Noche) y generador automático de pre-consulta por WhatsApp.',
+                tags: ['Test Vocacional', 'Simulador Turnos', 'Malla Curricular', 'Admisión Web']
+            }
+        };
+
+        const ORURO_POSTALS_INFO = {
+            socavon: {
+                badge: 'PATRIMONIO CULTURAL • ORURO',
+                title: '⛪ Santuario de la Virgen del Socavón',
+                team: 'Ubicación: Zona Oeste de Oruro, pie del Cerro Pie de Gallo (3.735 m s.n.m.)',
+                objective: 'Centro espiritual del Carnaval de Oruro, Obra Maestra del Patrimonio Oral e Intangible de la Humanidad (UNESCO).',
+                development: 'Nodo turístico principal en el sistema "¿Qué línea me lleva?" conectado por las líneas Roja y Micro Guindo.'
+            },
+            conchupata: {
+                badge: 'MONUMENTO HISTÓRICO NACIONAL • ORURO',
+                title: '🚩 Faro del Conchupata',
+                team: 'Ubicación: Colina del Conchupata, zona central de Oruro',
+                objective: 'Sitio histórico donde el 7 de noviembre de 1851 se izó por primera vez la actual bandera tricolor de Bolivia.',
+                development: 'Símbolo del civismo orureño que inspira la formación intercultural en INTFOSIN - Khana Marka.'
+            },
+            casco: {
+                badge: 'NODO VIAL E IDENTIDAD MINERA • ORURO',
+                title: '⛑️ Monumento al Casco del Minero',
+                team: 'Ubicación: Ingreso Norte de Oruro (Av. Villarroel)',
+                objective: 'Homenaje al trabajador minero de Oruro y punto clave de conexión del transporte urbano e interprovincial.',
+                development: 'Punto de partida estratégico en el croquis SVG interactivo de Oruro.'
+            },
+            sajama: {
+                badge: 'CUMBRE MÁS ALTA DE BOLIVIA • ORURO',
+                title: '🏔️ Nevado Sajama (6.542 m s.n.m.)',
+                team: 'Ubicación: Parque Nacional Sajama, Departamento de Oruro',
+                objective: 'La montaña más alta de Bolivia, representada en el centro del escudo oficial del Instituto Técnico "Khana Marka".',
+                development: 'Simboliza la excelencia académica y superación profesional de nuestros estudiantes.'
+            }
+        };
+
+        function getSavedTeam(projectId) {
+            return safeGet('intfosinkm_team_' + projectId, PROJECTS_DATA[projectId].defaultTeam);
+        }
+
+        function renderProjectsMenu() {
+            const container = document.getElementById('projects-container');
+            if (!container) return;
+            container.innerHTML = '';
+
+            Object.values(PROJECTS_DATA).forEach(proj => {
+                const teamText = getSavedTeam(proj.id);
+                const card = document.createElement('article');
+                card.className = `project-card ${proj.cardTheme} ${proj.bodyFont}`;
+                card.innerHTML = `
+                    <div>
+                        <div class="project-top-bar">
+                            <span class="project-num" style="color:${proj.badgeColor};">${proj.num}</span>
+                            <span class="project-area-badge" style="color:${proj.accentColor};">${proj.styleLabel}</span>
+                        </div>
+
+                        <div class="project-header-row">
+                            <div class="project-icon-box" style="border-color:${proj.accentColor};">${proj.icon}</div>
+                            <div>
+                                <h3 class="project-name ${proj.titleFont}" style="color:${proj.accentColor}; font-size:1.35rem;">${proj.name}</h3>
+                                <div class="project-subtitle">${proj.subtitle}</div>
+                            </div>
+                        </div>
+
+                        <div class="team-box">
+                            <div class="team-header">
+                                <span class="team-label" style="color:${proj.accentColor};">👥 Integrantes del Equipo</span>
+                                <button class="btn-edit-team" onclick="openTeamModal('${proj.id}')">✏️ Editar</button>
+                            </div>
+                            <div class="team-members-text">${teamText}</div>
+                        </div>
+
+                        <div class="card-block">
+                            <div class="card-block-title" style="color:${proj.badgeColor};">🎯 Objetivo / ¿Para qué sirve?</div>
+                            <p class="card-block-text">${proj.objective}</p>
+                        </div>
+
+                        <div class="card-block">
+                            <div class="card-block-title" style="color:${proj.badgeColor};">⚙️ Desarrollo Técnico</div>
+                            <p class="card-block-text">${proj.development}</p>
+                            <div class="tech-tags">
+                                ${proj.tags.map(t => `<span class="tech-tag">${t}</span>`).join('')}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card-actions">
+                        <button class="btn" style="width:100%; padding:0.8rem; background:${proj.accentColor}; color:#0f172a; font-weight:800;" onclick="navigateTo('${proj.id}')">
+                            🚀 Abrir Sistema Funcional
+                        </button>
+                        <button class="btn btn-ghost" style="width:100%;" onclick="openTechModal('${proj.id}')">
+                            📋 Ver Ficha Técnica Completa
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        /* 5. NAVEGACIÓN Y MODALES */
+        function navigateTo(viewId) {
+            AudioEngine.beep(640, 0.1);
+            stopRcpMetronome();
+
+            document.body.className = `theme-${viewId}`;
+            const navColors = {
+                menu: 'rgba(245, 158, 11, 0.4)',
+                p1: '#0284c7',
+                p2: '#059669',
+                p3: '#7c3aed',
+                p4: '#dc2626',
+                p5: '#eab308'
+            };
+            const nav = document.getElementById('main-navbar');
+            if (nav) nav.style.borderBottomColor = navColors[viewId] || navColors.menu;
+
+            ['menu', 'p1', 'p2', 'p3', 'p4', 'p5'].forEach(v => {
+                const el = document.getElementById('view-' + v);
+                if (el) el.classList.add('hidden');
+            });
+
+            const target = document.getElementById('view-' + viewId);
+            if (target) target.classList.remove('hidden');
+
+            const backBtn = document.getElementById('btn-nav-menu');
+            if (backBtn) {
+                if (viewId === 'menu') {
+                    backBtn.classList.add('hidden');
+                    renderProjectsMenu();
+                } else {
+                    backBtn.classList.remove('hidden');
+                }
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openTechModal(projectId) {
+            AudioEngine.beep(700, 0.09);
+            const p = PROJECTS_DATA[projectId];
+            document.getElementById('tm-badge').textContent = `${p.num} • ${p.styleLabel.toUpperCase()}`;
+            document.getElementById('tm-title').textContent = `${p.icon} ${p.name} — ${p.subtitle}`;
+            document.getElementById('tm-team').textContent = getSavedTeam(projectId);
+            document.getElementById('tm-objective').textContent = p.objective;
+            document.getElementById('tm-development').textContent = p.development;
+            document.getElementById('tm-tags').innerHTML = p.tags.map(t => `<span class="tech-tag">${t}</span>`).join('');
+            document.getElementById('tm-launch-btn').onclick = () => {
+                closeTechModal();
+                navigateTo(projectId);
+            };
+            document.getElementById('tech-modal').classList.remove('hidden');
+        }
+
+        function openPostalModal(key) {
+            AudioEngine.beep(700, 0.09);
+            const p = ORURO_POSTALS_INFO[key];
+            document.getElementById('tm-badge').textContent = p.badge;
+            document.getElementById('tm-title').textContent = p.title;
+            document.getElementById('tm-team').textContent = p.team;
+            document.getElementById('tm-objective').textContent = p.objective;
+            document.getElementById('tm-development').textContent = p.development;
+            document.getElementById('tm-tags').innerHTML = '<span class="tech-tag">Oruro, Bolivia</span><span class="tech-tag">INTFOSIN-KM</span>';
+            document.getElementById('tm-launch-btn').onclick = () => {
+                closeTechModal();
+                navigateTo('p1');
+            };
+            document.getElementById('tech-modal').classList.remove('hidden');
+        }
+
+        function closeTechModal() {
+            document.getElementById('tech-modal').classList.add('hidden');
+        }
+
+        let editingTeamProjectId = null;
+        function openTeamModal(projectId) {
+            AudioEngine.beep(680, 0.08);
+            editingTeamProjectId = projectId;
+            document.getElementById('edit-team-title').textContent = `Integrantes: ${PROJECTS_DATA[projectId].name}`;
+            document.getElementById('edit-team-input').value = getSavedTeam(projectId);
+            document.getElementById('team-modal').classList.remove('hidden');
+        }
+
+        function closeTeamModal() {
+            document.getElementById('team-modal').classList.add('hidden');
+        }
+
+        function saveTeamMembers() {
+            if (!editingTeamProjectId) return;
+            const val = document.getElementById('edit-team-input').value.trim();
+            if (val) {
+                safeSet('intfosinkm_team_' + editingTeamProjectId, val);
+                renderProjectsMenu();
+                showToast('✅ Integrantes guardados correctamente');
+            }
+            closeTeamModal();
+        }
+
+        /* 6. LÓGICA PROYECTO 1: ¿QUÉ LÍNEA ME LLEVA? */
+        const ORURO_COORDS = {
+            casco: { x: 210, y: 35, name: 'Casco del Minero' },
+            terminal: { x: 335, y: 110, name: 'Terminal de Buses' },
+            socavon: { x: 75, y: 145, name: 'Santuario del Socavón' },
+            plaza10: { x: 175, y: 155, name: 'Plaza 10 de Febrero' },
+            campero: { x: 245, y: 175, name: 'Mercado Campero' },
+            pagador: { x: 345, y: 225, name: 'Urb. Sebastián Pagador' },
+            zonasud: { x: 155, y: 275, name: 'Zona Sud / Fac. Técnica' },
+            intfosinkm: { x: 255, y: 265, name: 'Instituto Khana Marka (INTFOSIN-KM)' }
+        };
+
+        const ORURO_LINES_DB = [
+            {
+                line: 'Línea Verde 101',
+                type: 'minibus',
+                color: '#16a34a',
+                streets: 'Av. Villarroel • Av. 6 de Agosto • Calle Bolívar • Plaza 10 de Febrero • Sede INTFOSIN-KM',
+                fare: 'Bs. 1.50 (Estudiantil: Bs. 1.00)',
+                time: '18 - 25 min',
+                stops: ['casco', 'terminal', 'campero', 'plaza10', 'zonasud', 'intfosinkm']
+            },
+            {
+                line: 'Línea Roja 12',
+                type: 'minibus',
+                color: '#dc2626',
+                streets: 'Casco del Minero • Av. Cívica • Santuario del Socavón • Calle Junín • Mercado Campero • Zona Sud',
+                fare: 'Bs. 1.50',
+                time: '20 - 28 min',
+                stops: ['casco', 'socavon', 'plaza10', 'campero', 'zonasud', 'intfosinkm']
+            },
+            {
+                line: 'Línea Azul 21',
+                type: 'minibus',
+                color: '#0284c7',
+                streets: 'Urb. Sebastián Pagador • Terminal de Buses • Calle Ayacucho • Plaza 10 de Febrero • INTFOSIN-KM',
+                fare: 'Bs. 1.50',
+                time: '15 - 22 min',
+                stops: ['pagador', 'terminal', 'campero', 'plaza10', 'intfosinkm']
+            },
+            {
+                line: 'Micro Celeste "A"',
+                type: 'micro',
+                color: '#0d9488',
+                streets: 'Zona Norte • Av. 6 de Agosto • Mercado Campero • Av. Ejército • Urb. Sebastián Pagador',
+                fare: 'Bs. 1.40 (Universitario: Bs. 0.80)',
+                time: '22 - 30 min',
+                stops: ['casco', 'terminal', 'campero', 'pagador', 'intfosinkm']
+            }
+        ];
+
+        function searchOruroRoutes() {
+            const originEl = document.getElementById('p1-origin');
+            const destEl = document.getElementById('p1-dest');
+            const resultsDiv = document.getElementById('p1-results');
+            if (!originEl || !destEl || !resultsDiv) return;
+
+            const origin = originEl.value;
+            const dest = destEl.value;
+            const vehicleFilter = document.getElementById('p1-vehicle').value;
+
+            if (origin === dest) {
+                resultsDiv.innerHTML = `<div class="route-card" style="border-left-color:#f59e0b;"><strong>📍 Ya te encuentras en ${ORURO_COORDS[origin].name}.</strong></div>`;
+                document.getElementById('svg-active-route').setAttribute('d', '');
+                return;
+            }
+
+            let matching = ORURO_LINES_DB.filter(r => r.stops.includes(origin) && r.stops.includes(dest));
+            if (vehicleFilter !== 'all') matching = matching.filter(r => r.type === vehicleFilter);
+            if (matching.length === 0) matching = ORURO_LINES_DB.filter(r => vehicleFilter === 'all' || r.type === vehicleFilter).slice(0, 2);
+
+            resultsDiv.innerHTML = matching.map(r => `
+                <div class="route-card" style="border-left-color:${r.color};">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.4rem;">
+                        <span class="line-pill" style="background:${r.color};">${r.line}</span>
+                        <span class="font-mono" style="font-size:0.78rem; color:#f59e0b;">⏱️ ${r.time} • 💰 ${r.fare}</span>
+                    </div>
+                    <div style="font-size:0.82rem; color:#e2e8f0;"><strong>Recorrido:</strong> ${r.streets}</div>
+                </div>
+            `).join('');
+
+            const pA = ORURO_COORDS[origin];
+            const pB = ORURO_COORDS[dest];
+            const midX = (pA.x + pB.x) / 2 + 25;
+            const midY = (pA.y + pB.y) / 2 - 20;
+            document.getElementById('svg-active-route').setAttribute('d', `M ${pA.x},${pA.y} Q ${midX},${midY} ${pB.x},${pB.y}`);
+        }
+
+        function setQuickDestinationKM() {
+            AudioEngine.beep(760, 0.1);
+            document.getElementById('p1-dest').value = 'intfosinkm';
+            searchOruroRoutes();
+            showToast('🏛️ Destino fijado: Instituto Khana Marka');
+        }
+
+        function swapOruroPoints() {
+            AudioEngine.beep(620, 0.08);
+            const o = document.getElementById('p1-origin');
+            const d = document.getElementById('p1-dest');
+            const tmp = o.value;
+            o.value = d.value;
+            d.value = tmp;
+            searchOruroRoutes();
+        }
+
+        /* 7. LÓGICA PROYECTO 2: MI NEGOCIO EN ORURO */
+        function loadBizPreset(type) {
+            AudioEngine.beep(680, 0.08);
+            if (type === 'api') {
+                document.getElementById('p2-name').value = 'Combo Api Morado con Pastel de Queso';
+                document.getElementById('p2-unit-cost').value = 6.5;
+                document.getElementById('p2-fixed-costs').value = 1200;
+                document.getElementById('p2-units-month').value = 300;
+                document.getElementById('p2-margin').value = 35;
+                document.getElementById('p2-delivery').value = 5;
+            } else if (type === 'careta') {
+                document.getElementById('p2-name').value = 'Careta Artesanal de Diablada';
+                document.getElementById('p2-unit-cost').value = 45;
+                document.getElementById('p2-fixed-costs').value = 1800;
+                document.getElementById('p2-units-month').value = 60;
+                document.getElementById('p2-margin').value = 40;
+                document.getElementById('p2-delivery').value = 10;
+            } else if (type === 'alpaca') {
+                document.getElementById('p2-name').value = 'Chamarra Tejida de Alpaca';
+                document.getElementById('p2-unit-cost').value = 130;
+                document.getElementById('p2-fixed-costs').value = 2200;
+                document.getElementById('p2-units-month').value = 40;
+                document.getElementById('p2-margin').value = 30;
+                document.getElementById('p2-delivery').value = 10;
+            }
+            calculateBusiness();
+        }
+
+        function calculateBusiness() {
+            const nameEl = document.getElementById('p2-name');
+            if (!nameEl) return;
+            const name = nameEl.value.trim() || 'Producto Local';
+            const unitCost = Math.max(0, parseFloat(document.getElementById('p2-unit-cost').value) || 0);
+            const fixedCosts = Math.max(0, parseFloat(document.getElementById('p2-fixed-costs').value) || 0);
+            const unitsMonth = Math.max(1, parseInt(document.getElementById('p2-units-month').value) || 1);
+            const marginPct = Math.max(0, parseFloat(document.getElementById('p2-margin').value) || 0);
+            const delivery = Math.max(0, parseFloat(document.getElementById('p2-delivery').value) || 0);
+            const qrFeePct = Math.max(0, parseFloat(document.getElementById('p2-qr-fee').value) || 0);
+
+            const fixedPerUnit = fixedCosts / unitsMonth;
+            const baseCost = unitCost + fixedPerUnit;
+            const qrExtra = baseCost * (qrFeePct / 100);
+            const realUnitCost = baseCost + qrExtra;
+            const suggestedPrice = realUnitCost * (1 + marginPct / 100);
+            const netProfit = suggestedPrice - realUnitCost;
+            const contribMargin = suggestedPrice - (unitCost + qrExtra);
+            const breakEven = contribMargin > 0 ? Math.ceil(fixedCosts / contribMargin) : 0;
+
+            document.getElementById('p2-res-realcost').textContent = `Bs. ${realUnitCost.toFixed(2)}`;
+            document.getElementById('p2-res-price').textContent = `Bs. ${suggestedPrice.toFixed(2)}`;
+            document.getElementById('p2-res-profit').textContent = `Bs. ${netProfit.toFixed(2)}`;
+            document.getElementById('p2-res-breakeven').textContent = `${breakEven} unid.`;
+
+            if (suggestedPrice > 0) {
+                const pIns = Math.round(((unitCost + qrExtra) / suggestedPrice) * 100);
+                const pFij = Math.round((fixedPerUnit / suggestedPrice) * 100);
+                const pGan = Math.max(0, 100 - pIns - pFij);
+                document.getElementById('p2-bar-insumos').style.width = `${pIns}%`;
+                document.getElementById('p2-bar-fijos').style.width = `${pFij}%`;
+                document.getElementById('p2-bar-ganancia').style.width = `${pGan}%`;
+                document.getElementById('p2-bar-legend').textContent = `Insumos ${pIns}% • Fijos ${pFij}% • Ganancia ${pGan}%`;
+            }
+
+            const quoteText =
+`COTIZACIÓN COMERCIAL — ORURO, BOLIVIA
+Producto: ${name}
+Precio Unitario: Bs. ${suggestedPrice.toFixed(2)}
+Envío Delivery Urbano: Bs. ${delivery.toFixed(2)}
+Total con Entrega: Bs. ${(suggestedPrice + delivery).toFixed(2)}
+Calculado con "Mi Negocio en Oruro" (INTFOSIN-KM)`;
+
+            document.getElementById('p2-quote-preview').value = quoteText;
+            document.getElementById('p2-wa-link').href = `https://wa.me/?text=${encodeURIComponent(quoteText)}`;
+        }
+
+        function copyBusinessQuote() {
+            const textarea = document.getElementById('p2-quote-preview');
+            textarea.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            AudioEngine.beep(820, 0.12);
+            showToast('📋 Cotización copiada al portapapeles');
+        }
+
+        /* 8. LÓGICA PROYECTO 3: FILA CERO KM */
+        const QUEUE_KEY = 'intfosinkm_queue_state';
+
+        function getQueueState() {
+            const raw = safeGet(QUEUE_KEY, null);
+            if (raw) {
+                try { return JSON.parse(raw); } catch (e) {}
+            }
+            return {
+                counter: 5,
+                current: { code: 'KM-003', name: 'Visitante Feria', service: 'Información Carrera Sistemas' },
+                waiting: [
+                    { code: 'KM-004', name: 'Ana María Quispe', service: 'Inscripciones INTFOSIN-KM' },
+                    { code: 'KM-005', name: 'Carlos Mamani', service: 'Certificados e Historial' }
+                ]
+            };
+        }
+
+        function saveQueueState(state) {
+            safeSet(QUEUE_KEY, JSON.stringify(state));
+            renderQueueUI();
+        }
+
+        function generateQrSvg(code) {
+            let hash = 0;
+            for (let i = 0; i < code.length; i++) hash = code.charCodeAt(i) + ((hash << 5) - hash);
+            let cells = '';
+            for (let r = 0; r < 7; r++) {
+                for (let c = 0; c < 7; c++) {
+                    const isCorner = (r < 2 && c < 2) || (r < 2 && c > 4) || (r > 4 && c < 2);
+                    if (isCorner || ((hash >> (r + c)) & 1)) {
+                        cells += `<rect x="${c * 10}" y="${r * 10}" width="9" height="9" fill="#0f172a"/>`;
+                    }
+                }
+            }
+            return `<svg viewBox="0 0 70 70" style="width:100%;height:100%;display:block;">${cells}</svg>`;
+        }
+
+        function generateQueueTicket() {
+            const state = getQueueState();
+            state.counter += 1;
+            const code = 'KM-' + String(state.counter).padStart(3, '0');
+            const name = document.getElementById('p3-visitor-name').value.trim() || 'Visitante Stand';
+            const service = document.getElementById('p3-service').value;
+
+            state.waiting.push({ code, name, service });
+            saveQueueState(state);
+
+            document.getElementById('p3-my-ticket-box').classList.remove('hidden');
+            document.getElementById('p3-my-code').textContent = code;
+            document.getElementById('p3-qr-svg-wrap').innerHTML = generateQrSvg(code);
+            document.getElementById('p3-my-service').textContent = `${service} (${name})`;
+            document.getElementById('p3-my-wait').textContent = `Turnos delante: ${state.waiting.length - 1} • Espera estimada: ~${state.waiting.length * 2} min`;
+
+            AudioEngine.beep(780, 0.14);
+            showToast(`🎟️ Ticket QR ${code} generado`);
+        }
+
+        function callNextTicket() {
+            const state = getQueueState();
+            if (state.waiting.length === 0) {
+                showToast('ℹ️ No hay tickets pendientes en espera');
+                return;
+            }
+            state.current = state.waiting.shift();
+            saveQueueState(state);
+            AudioEngine.chime();
+            showToast(`🔔 Llamando al turno ${state.current.code}`);
+        }
+
+        function recallCurrentTicket() {
+            const state = getQueueState();
+            if (!state.current) return;
+            AudioEngine.chime();
+            showToast(`📢 Re-llamando al turno ${state.current.code}`);
+        }
+
+        function markTicketServed() {
+            const state = getQueueState();
+            if (!state.current) return;
+            const doneCode = state.current.code;
+            state.current = null;
+            saveQueueState(state);
+            AudioEngine.beep(520, 0.1);
+            showToast(`✅ Ticket ${doneCode} marcado como atendido`);
+        }
+
+        function resetQueueSystem() {
+            saveQueueState({ counter: 0, current: null, waiting: [] });
+            document.getElementById('p3-my-ticket-box').classList.add('hidden');
+            showToast('🔄 Cola de turnos reiniciada');
+        }
+
+        function renderQueueUI() {
+            const state = getQueueState();
+            const curCodeEl = document.getElementById('p3-current-serving');
+            const curPersEl = document.getElementById('p3-current-person');
+            const waitCountEl = document.getElementById('p3-waiting-count');
+            const listEl = document.getElementById('p3-queue-list');
+            if (!curCodeEl) return;
+
+            if (state.current) {
+                curCodeEl.textContent = state.current.code;
+                curPersEl.textContent = `${state.current.name} — ${state.current.service}`;
+            } else {
+                curCodeEl.textContent = '---';
+                curPersEl.textContent = 'Ventanilla libre • Esperando turnos';
+            }
+
+            waitCountEl.textContent = `${state.waiting.length} tickets`;
+            listEl.innerHTML = state.waiting.length === 0
+                ? '<div style="font-size:0.8rem; color:#94a3b8; text-align:center; padding:0.5rem;">Sala de espera vacía</div>'
+                : state.waiting.map(item => `
+                    <div style="display:flex; justify-content:space-between; align-items:center; background:#0f172a; padding:0.5rem 0.75rem; border-radius:0.6rem; border:1px solid rgba(255,255,255,0.1); font-size:0.82rem;">
+                        <strong class="font-mono" style="color:#06b6d4;">${item.code}</strong>
+                        <span style="color:#f8fafc;">${item.name}</span>
+                        <span style="color:#cbd5e1; font-size:0.74rem;">${item.service.split(' ')[0]}</span>
+                    </div>
+                `).join('');
+        }
+
+        /* 9. LÓGICA PROYECTO 4: ORURO SEGURO OFFLINE */
+        const FIRST_AID_GUIDES = {
+            sorojchi: {
+                title: '🏔️ Mal de Altura o Sorojchi (Oruro a 3.735 m s.n.m.)',
+                steps: [
+                    '1. Detener la actividad física y sentar o recostar a la persona en un ambiente ventilado.',
+                    '2. Aflojar prendas ajustadas alrededor del cuello y pecho para facilitar la respiración.',
+                    '3. Hidratar con sorbos pequeños de agua tibia o mate de coca/muña.',
+                    '4. Si presenta dificultad respiratoria severa, acudir urgente al Hospital General San Juan de Dios (165).'
+                ]
+            },
+            heimlich: {
+                title: '🫁 Atragantamiento — Maniobra de Heimlich',
+                steps: [
+                    '1. Preguntar "¿Te estás ahogando?". Si no puede hablar ni toser con fuerza, actuar de inmediato.',
+                    '2. Colocarse detrás de la persona y rodear su cintura con ambos brazos.',
+                    '3. Cerrar un puño justo encima del ombligo y debajo del esternón.',
+                    '4. Realizar compresiones rápidas hacia adentro y hacia arriba hasta expulsar el objeto.'
+                ]
+            },
+            quemaduras: {
+                title: '🔥 Quemaduras y Fugas de Gas (GLP)',
+                steps: [
+                    '1. Ante olor a gas: NO encender interruptores ni fósforos; cerrar la válvula y abrir ventanas.',
+                    '2. En quemaduras leves: enfriar la zona con agua limpia a temperatura ambiente por 15 minutos.',
+                    '3. NUNCA aplicar hielo directo, mantequilla, pasta dental ni reventar ampollas.',
+                    '4. Cubrir suavemente con gasa estéril limpia y acudir a emergencias médicas.'
+                ]
+            },
+            hemorragia: {
+                title: '🩹 Control de Hemorragias Externas',
+                steps: [
+                    '1. Aplicar presión directa y firme sobre la herida con una gasa o tela limpia.',
+                    '2. Mantener la presión continua durante al menos 10 minutos sin retirar el apósito.',
+                    '3. Si la sangre empapa la tela, colocar otra encima sin quitar la primera.',
+                    '4. Elevar la extremidad si no hay fractura y llamar al 165.'
+                ]
+            }
+        };
+
+        function selectFirstAidGuide(key) {
+            AudioEngine.beep(650, 0.08);
+            const g = FIRST_AID_GUIDES[key];
+            const el = document.getElementById('p4-guide-content');
+            if (!el || !g) return;
+            el.innerHTML = `
+                <h4 style="color:#fbbf24; font-size:1rem; font-weight:800; margin-bottom:0.65rem;">${g.title}</h4>
+                <ul style="list-style:none; display:flex; flex-direction:column; gap:0.5rem; font-size:0.85rem; color:#f1f5f9;">
+                    ${g.steps.map(s => `<li style="background:rgba(255,255,255,0.05); padding:0.55rem 0.75rem; border-radius:0.55rem;">${s}</li>`).join('')}
+                </ul>
+            `;
+        }
+
+        let rcpInterval = null;
+        let rcpBeatCount = 0;
+
+        function toggleRcpMetronome() {
+            if (rcpInterval) stopRcpMetronome();
+            else startRcpMetronome();
+        }
+
+        function startRcpMetronome() {
+            AudioEngine.init();
+            rcpBeatCount = 0;
+            const btn = document.getElementById('btn-rcp-toggle');
+            if (btn) btn.textContent = '⏹️ Detener Metrónomo RCP';
+
+            const tick = () => {
+                rcpBeatCount = (rcpBeatCount % 30) + 1;
+                const cntEl = document.getElementById('rcp-count');
+                const circle = document.getElementById('rcp-visual');
+                const instEl = document.getElementById('rcp-instruction');
+                if (cntEl) cntEl.textContent = `${rcpBeatCount} / 30`;
+                if (circle) {
+                    circle.classList.add('beat');
+                    setTimeout(() => circle.classList.remove('beat'), 140);
+                }
+                AudioEngine.beep(rcpBeatCount === 30 ? 980 : 660, 0.09, 'triangle', 0.22);
+                if (instEl) {
+                    instEl.textContent = rcpBeatCount === 30
+                        ? '⚠️ 30 compresiones: Realiza 2 ventilaciones de rescate'
+                        : '¡Comprime fuerte en el centro del pecho!';
+                }
+            };
+
+            tick();
+            rcpInterval = setInterval(tick, 545);
+        }
+
+        function stopRcpMetronome() {
+            if (rcpInterval) {
+                clearInterval(rcpInterval);
+                rcpInterval = null;
+            }
+            const btn = document.getElementById('btn-rcp-toggle');
+            if (btn) btn.textContent = '▶️ Iniciar Metrónomo RCP';
+            const cnt = document.getElementById('rcp-count');
+            if (cnt) cnt.textContent = '0 / 30';
+        }
+
+        /* 10. LÓGICA PROYECTO 5: ORIENTADOR VOCACIONAL INTFOSIN-KM */
+        const VOCATIONAL_QUESTIONS = [
+            {
+                q: '1. ¿Qué actividad tecnológica te atrae más?',
+                opts: [
+                    { text: 'Crear páginas web, apps y programar software', area: 'sistemas' },
+                    { text: 'Armar computadoras, configurar redes y servidores', area: 'redes' },
+                    { text: 'Gestionar empresas, contabilidad y finanzas', area: 'contaduria' },
+                    { text: 'Liderar equipos, marketing y emprendimientos', area: 'admin' }
+                ]
+            },
+            {
+                q: '2. En un proyecto de feria en Oruro, ¿qué rol prefieres?',
+                opts: [
+                    { text: 'Programar la lógica y el diseño interactivo', area: 'sistemas' },
+                    { text: 'Instalar los equipos, routers y soporte técnico', area: 'redes' },
+                    { text: 'Calcular presupuestos, costos e impuestos', area: 'contaduria' },
+                    { text: 'Coordinar el plan comercial y atención al público', area: 'admin' }
+                ]
+            },
+            {
+                q: '3. ¿Qué herramientas te gustaría dominar profesionalmente?',
+                opts: [
+                    { text: 'HTML5, CSS3, JavaScript, Python y Bases de Datos', area: 'sistemas' },
+                    { text: 'Cableado estructurado, Linux y Ciberseguridad', area: 'redes' },
+                    { text: 'Sistemas contables, tributación y Excel financiero', area: 'contaduria' },
+                    { text: 'Planificación estratégica, talento humano y ventas', area: 'admin' }
+                ]
+            },
+            {
+                q: '4. ¿Cómo te visualizas trabajando al titularte en INTFOSIN - KM?',
+                opts: [
+                    { text: 'Desarrollador Web / Software en empresas o freelance', area: 'sistemas' },
+                    { text: 'Especialista en Telecomunicaciones y Soporte TI', area: 'redes' },
+                    { text: 'Contador General en instituciones públicas o privadas', area: 'contaduria' },
+                    { text: 'Administrador de Empresas o Gestor de Proyectos', area: 'admin' }
+                ]
+            },
+            {
+                q: '5. ¿Qué impacto buscas generar en nuestra ciudad de Oruro?',
+                opts: [
+                    { text: 'Digitalizar comercios y servicios con aplicaciones web', area: 'sistemas' },
+                    { text: 'Modernizar la conectividad e infraestructura de redes', area: 'redes' },
+                    { text: 'Ordenar las finanzas de emprendedores y pymes', area: 'contaduria' },
+                    { text: 'Impulsar nuevas empresas sostenibles en la región', area: 'admin' }
+                ]
+            }
+        ];
+
+        const KM_CAREERS = {
+            sistemas: {
+                title: 'Sistemas Informáticos — Desarrollo Web y Software',
+                affinity: 'Afinidad: 96% con tu perfil técnico',
+                desc: 'Formación a nivel Técnico Superior en diseño y programación web, desarrollo de aplicaciones, bases de datos y soluciones informáticas.',
+                modules: 'Módulos clave: Diseño y Programación Web I-II • Programación • Base de Datos • Ingeniería de Software'
+            },
+            redes: {
+                title: 'Telecomunicaciones y Redes de Computadoras',
+                affinity: 'Afinidad: 94% con tu perfil tecnológico',
+                desc: 'Especialización práctica en arquitectura de hardware, redes LAN/WAN, fibra óptica, administración de servidores y seguridad informática.',
+                modules: 'Módulos clave: Hardware • Redes de Computadoras I-II • Sistemas Operativos • Seguridad Informática'
+            },
+            contaduria: {
+                title: 'Contaduría General y Gestión Tributaria',
+                affinity: 'Afinidad: 95% con tu perfil financiero',
+                desc: 'Formación técnica superior en contabilidad comercial y gubernamental, normativa tributaria nacional, auditoría y gabinetes contables.',
+                modules: 'Módulos clave: Contabilidad Básica e Intermedia • Gabinete Contable • Legislación Tributaria • Costos'
+            },
+            admin: {
+                title: 'Administración de Empresas y Emprendimiento',
+                affinity: 'Afinidad: 93% con tu perfil directivo',
+                desc: 'Capacitación integral en gestión organizacional, marketing digital, recursos humanos y creación de planes de negocio en Oruro.',
+                modules: 'Módulos clave: Administración General • Marketing • Gestión del Talento Humano • Proyectos'
+            }
+        };
+
+        let currentRecommendedCareer = KM_CAREERS.sistemas.title;
+
+        function renderVocationalQuiz() {
+            const container = document.getElementById('p5-quiz-list');
+            if (!container) return;
+            container.innerHTML = VOCATIONAL_QUESTIONS.map((item, qIdx) => `
+                <div class="quiz-question">
+                    <div style="font-weight:700; font-size:0.88rem; color:#ffffff;">${item.q}</div>
+                    <div class="quiz-options">
+                        ${item.opts.map((opt, oIdx) => `
+                            <label class="quiz-opt-label">
+                                <input type="radio" name="vq_${qIdx}" value="${opt.area}" ${oIdx === 0 ? 'checked' : ''}>
+                                <span>${opt.text}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function evaluateVocationalTest() {
+            AudioEngine.chime();
+            const counts = { sistemas: 0, redes: 0, contaduria: 0, admin: 0 };
+            VOCATIONAL_QUESTIONS.forEach((_, idx) => {
+                const selected = document.querySelector(`input[name="vq_${idx}"]:checked`);
+                if (selected && counts[selected.value] !== undefined) counts[selected.value]++;
+            });
+
+            let bestArea = 'sistemas';
+            Object.keys(counts).forEach(k => {
+                if (counts[k] > counts[bestArea]) bestArea = k;
+            });
+
+            const career = KM_CAREERS[bestArea];
+            currentRecommendedCareer = career.title;
+            document.getElementById('p5-career-title').textContent = career.title;
+            document.getElementById('p5-affinity-badge').textContent = career.affinity;
+            document.getElementById('p5-career-desc').textContent = career.desc;
+            document.getElementById('p5-career-modules').textContent = career.modules;
+            updateAdmissionWaLink();
+            showToast('🎓 Perfil vocacional calculado');
+        }
+
+        function resetVocationalTest() {
+            AudioEngine.beep(580, 0.08);
+            renderVocationalQuiz();
+            evaluateVocationalTest();
+        }
+
+        function updateAdmissionWaLink() {
+            const shiftEl = document.getElementById('p5-shift');
+            const scholEl = document.getElementById('p5-scholarship');
+            const appEl = document.getElementById('p5-applicant');
+            if (!shiftEl || !scholEl || !appEl) return;
+
+            const shift = shiftEl.value;
+            const scholarship = scholEl.value;
+            const applicant = appEl.value.trim() || 'Visitante de la Feria Tecnológica';
+            document.getElementById('p5-shift-info').textContent = `✅ Título en Provisión Nacional • ${shift} • ${scholarship}.`;
+
+            const msg = `Hola Secretaría de INTFOSIN - "Khana Marka" (Oruro). Soy ${applicant}. Realicé el Orientador Vocacional en la Feria Web I y me interesa la carrera: ${currentRecommendedCareer} (${shift} — ${scholarship}).`;
+            document.getElementById('p5-wa-btn').href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+        }
+
+        /* 11. INICIALIZACIÓN INMEDIATA Y SEGURA SIN BLOQUEOS */
+        function initApp() {
+            try {
+                document.body.className = 'theme-menu';
+                renderProjectsMenu();
+                searchOruroRoutes();
+                calculateBusiness();
+                renderQueueUI();
+                selectFirstAidGuide('sorojchi');
+                renderVocationalQuiz();
+                updateAdmissionWaLink();
+            } catch (err) {
+                console.error('Error controlado en inicialización:', err);
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
+    </script>
+</body>
+</html>
